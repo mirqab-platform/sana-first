@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <!-- =====================================================================
+         © حقوق الملكية الفكرية محفوظة بالكامل لـ: sana
+         المشروع: مسابقة تحدي العباقرة (PWA - 320 سؤالاً)
+         ===================================================================== -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#070913">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="تحدي العباقرة">
+    <meta name="author" content="sana">
+    <meta name="copyright" content="Copyright (c) sana. All rights reserved.">
+    <title>تحدي العباقرة | تصميم وحقوق sana</title>
+
+    <!-- أيقونة التطبيق المدمجة -->
+    <link id="appIconLink" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='50%25' stop-color='%23a855f7'/%3E%3Cstop offset='100%25' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='%23070913'/%3E%3Crect x='24' y='24' width='464' height='464' rx='96' fill='url(%23g)' fill-opacity='0.2' stroke='url(%23g)' stroke-width='16'/%3E%3Cpath d='M136 336l24-144 96 72 96-72 24 144H136zm24 32h192v28H160v-28z' fill='%23fbbf24'/%3E%3C/svg%3E">
+    <link id="appleIconLink" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23070913'/%3E%3Cpath d='M136 336l24-144 96 72 96-72 24 144H136zm24 32h192v28H160v-28z' fill='%23fbbf24'/%3E%3C/svg%3E">
+    <link id="pwaManifestLink" rel="manifest" href="">
+
+    <!-- تحميل مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- تحميل مكتبة Tone.js للمؤثرات الصوتية -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <!-- خطوط Cairo و Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- أيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            -webkit-tap-highlight-color: transparent;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+            background-color: #070913;
+            background-image:
+                radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.18) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(236, 72, 153, 0.15) 0px, transparent 50%),
+                radial-gradient(at 50% 50%, rgba(16, 185, 129, 0.08) 0px, transparent 50%);
+            min-height: 100dvh;
+            color: #f8fafc;
+            overflow-x: hidden;
+            user-select: none;
+            margin: 0;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .signature-font {
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        }
+
+        .app-shell {
+            width: 100%;
+            max-width: 440px;
+            min-height: 100dvh;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 1rem 1.1rem;
+        }
+
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+        }
+
+        .option-btn {
+            background: rgba(30, 41, 59, 0.72);
+            border: 1.5px solid rgba(255, 255, 255, 0.09);
+            color: #f1f5f9;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .option-btn:active:not(:disabled) {
+            transform: scale(0.97);
+            background: rgba(99, 102, 241, 0.22);
+            border-color: #818cf8;
+        }
+
+        @media (hover: hover) {
+            .option-btn:hover:not(:disabled) {
+                border-color: #818cf8;
+                background: rgba(99, 102, 241, 0.16);
+                transform: translateY(-2px);
+            }
+        }
+
+        .option-correct {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(5, 150, 105, 0.42)) !important;
+            border-color: #34d399 !important;
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.25) !important;
+        }
+
+        .option-correct .option-letter {
+            background: #10b981 !important;
+            color: #022c22 !important;
+            border-color: #6ee7b7 !important;
+        }
+
+        .option-wrong {
+            background: linear-gradient(135deg, rgba(244, 63, 94, 0.28), rgba(225, 29, 72, 0.42)) !important;
+            border-color: #fb7185 !important;
+            animation: shake 0.35s ease-in-out;
+        }
+
+        .option-wrong .option-letter {
+            background: #f43f5e !important;
+            color: #fff !important;
+            border-color: #fda4af !important;
+        }
+
+        .timer-bar {
+            transition: width 1s linear, background-color 0.3s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-up {
+            animation: fadeUp 0.35s ease-out forwards;
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .animate-float {
+            animation: floatSlow 3.5s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-shell">
+
+        <!-- الشريط العلوي -->
+        <header class="flex items-center justify-between py-1">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 p-[1.5px] shadow-lg shadow-indigo-500/20">
+                    <div class="w-full h-full bg-[#0b0f1d] rounded-[14px] flex items-center justify-center">
+                        <i class="fas fa-bolt text-transparent bg-clip-text bg-gradient-to-tr from-indigo-400 to-pink-400 text-base"></i>
+                    </div>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-base text-white tracking-wide leading-none">تحدي العباقرة</h1>
+                    <div class="flex items-center gap-1 mt-1" dir="ltr">
+                        <span class="signature-font text-[10px] font-bold tracking-[0.2em] text-slate-400 uppercase">
+                            design by <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-pink-400">sana</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button id="installAppBtn" onclick="handleInstallClick()" class="hidden px-3 py-2 rounded-2xl bg-gradient-to-r from-indigo-500/25 to-pink-500/25 border border-indigo-400/30 text-indigo-200 text-xs font-extrabold flex items-center gap-1.5 active:scale-95 transition cursor-pointer" title="تثبيت التطبيق">
+                    <i class="fas fa-download text-[11px] text-indigo-300"></i>
+                    <span>تثبيت</span>
+                </button>
+
+                <button id="soundToggle" onclick="toggleSound()" class="w-10 h-10 rounded-2xl glass-panel flex items-center justify-center text-indigo-300 active:scale-90 transition cursor-pointer" title="الصوت">
+                    <i id="soundIcon" class="fas fa-volume-up text-sm"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="my-auto py-3">
+
+            <!-- شاشة البداية -->
+            <section id="startScreen" class="glass-panel rounded-[28px] p-6 text-center animate-fade-up relative overflow-hidden">
+                <div class="absolute -top-16 left-1/2 -translate-x-1/2 w-48 h-32 bg-indigo-500/20 blur-3xl pointer-events-none"></div>
+
+                <div class="w-20 h-20 mx-auto mb-4 rounded-3xl bg-gradient-to-tr from-indigo-500/20 to-pink-500/20 border border-white/10 flex items-center justify-center animate-float shadow-inner">
+                    <i class="fas fa-crown text-4xl text-transparent bg-clip-text bg-gradient-to-b from-amber-300 to-amber-500"></i>
+                </div>
+
+                <h2 class="text-2xl font-black text-white mb-2">اختبر ذكاءك وثقافتك</h2>
+                <p id="questionBankSummary" class="text-xs text-slate-400 mb-4 leading-relaxed px-2">
+                    320 سؤالاً متنوعاً بمستويات وأقسام مختلفة! اختر المستوى والقسم ثم ابدأ التحدي.
+                </p>
+
+                <!-- اختيار مستوى الصعوبة -->
+                <div class="text-right mb-4">
+                    <span class="text-xs font-bold text-slate-300 block mb-2 px-1">مستوى الصعوبة:</span>
+                    <div class="grid grid-cols-4 gap-1.5" id="difficultySelector">
+                        <button onclick="selectDifficulty('all', this)" class="diff-btn py-2 px-1 rounded-xl border border-indigo-500 bg-indigo-500/20 text-[11px] font-extrabold text-white transition cursor-pointer">
+                            متنوع
+                        </button>
+                        <button onclick="selectDifficulty('easy', this)" class="diff-btn py-2 px-1 rounded-xl border border-white/10 bg-slate-800/40 text-[11px] font-bold text-emerald-300 transition cursor-pointer">
+                            سهل
+                        </button>
+                        <button onclick="selectDifficulty('medium', this)" class="diff-btn py-2 px-1 rounded-xl border border-white/10 bg-slate-800/40 text-[11px] font-bold text-amber-300 transition cursor-pointer">
+                            متوسط
+                        </button>
+                        <button onclick="selectDifficulty('hard', this)" class="diff-btn py-2 px-1 rounded-xl border border-white/10 bg-slate-800/40 text-[11px] font-bold text-rose-300 transition cursor-pointer">
+                            صعب
+                        </button>
+                    </div>
+                </div>
+
+                <!-- اختيار القسم -->
+                <div class="text-right mb-5">
+                    <span class="text-xs font-bold text-slate-300 block mb-2 px-1">اختر القسم المفضل:</span>
+                    <div class="grid grid-cols-2 gap-2.5" id="categorySelector">
+                        <button onclick="selectCategory('all', this)" class="cat-btn p-3 rounded-2xl border border-indigo-500 bg-indigo-500/15 flex items-center gap-2.5 text-right transition cursor-pointer">
+                            <div class="w-8 h-8 rounded-xl bg-indigo-500/20 flex items-center justify-center text-indigo-400 shrink-0">
+                                <i class="fas fa-layer-group text-sm"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs font-extrabold text-white">تحدي شامل</div>
+                                <div class="text-[10px] text-indigo-300">كل المجالات</div>
+                            </div>
+                        </button>
+
+                        <button onclick="selectCategory('science', this)" class="cat-btn p-3 rounded-2xl border border-white/10 bg-slate-800/40 flex items-center gap-2.5 text-right transition cursor-pointer">
+                            <div class="w-8 h-8 rounded-xl bg-emerald-500/15 flex items-center justify-center text-emerald-400 shrink-0">
+                                <i class="fas fa-atom text-sm"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs font-extrabold text-slate-200">العلوم</div>
+                                <div class="text-[10px] text-slate-400">فضاء وطبيعة</div>
+                            </div>
+                        </button>
+
+                        <button onclick="selectCategory('history', this)" class="cat-btn p-3 rounded-2xl border border-white/10 bg-slate-800/40 flex items-center gap-2.5 text-right transition cursor-pointer">
+                            <div class="w-8 h-8 rounded-xl bg-amber-500/15 flex items-center justify-center text-amber-400 shrink-0">
+                                <i class="fas fa-globe-americas text-sm"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs font-extrabold text-slate-200">تاريخ وجغرافيا</div>
+                                <div class="text-[10px] text-slate-400">دول وحضارات</div>
+                            </div>
+                        </button>
+
+                        <button onclick="selectCategory('general', this)" class="cat-btn p-3 rounded-2xl border border-white/10 bg-slate-800/40 flex items-center gap-2.5 text-right transition cursor-pointer">
+                            <div class="w-8 h-8 rounded-xl bg-pink-500/15 flex items-center justify-center text-pink-400 shrink-0">
+                                <i class="fas fa-palette text-sm"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs font-extrabold text-slate-200">ثقافة وفنون</div>
+                                <div class="text-[10px] text-slate-400">أدب ورياضة</div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- زر بدء اللعب -->
+                <button onclick="startGame()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:opacity-95 active:scale-[0.98] text-white font-extrabold text-base shadow-lg shadow-indigo-600/30 transition flex items-center justify-center gap-2 cursor-pointer">
+                    <span>ابدأ اللعب الآن</span>
+                    <i class="fas fa-arrow-left text-xs"></i>
+                </button>
+            </section>
+
+            <!-- شاشة المسابقة -->
+            <section id="quizScreen" class="hidden glass-panel rounded-[28px] p-5 animate-fade-up">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                        <span id="questionCounter" class="px-2.5 py-1 rounded-xl bg-slate-800/90 border border-white/10 text-xs font-extrabold text-indigo-300">
+                            1 / 10
+                        </span>
+                        <span id="categoryBadge" class="px-2 py-1 rounded-xl bg-purple-500/15 text-purple-300 text-[10px] font-bold">
+                            علوم
+                        </span>
+                        <span id="difficultyBadge" class="px-2 py-1 rounded-xl bg-emerald-500/15 text-emerald-300 text-[10px] font-bold">
+                            سهل
+                        </span>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <div id="streakBadge" class="hidden items-center gap-1 px-2.5 py-1 rounded-xl bg-pink-500/20 border border-pink-500/30 text-pink-300 text-xs font-bold">
+                            <i class="fas fa-fire text-[10px]"></i>
+                            <span id="streakCount">2</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-amber-500/15 border border-amber-500/25 text-amber-300 text-xs font-extrabold">
+                            <i class="fas fa-star text-[10px]"></i>
+                            <span id="scoreDisplay">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- مؤقت السؤال -->
+                <div class="mb-4">
+                    <div class="flex justify-between items-center text-[11px] font-bold mb-1">
+                        <span class="text-slate-400">الوقت المتبقي</span>
+                        <span id="timerText" class="text-emerald-400">20 ثانية</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                        <div id="timerBar" class="timer-bar h-full bg-gradient-to-l from-emerald-400 to-indigo-500 rounded-full w-full"></div>
+                    </div>
+                </div>
+
+                <!-- نص السؤال -->
+                <div class="bg-slate-900/60 border border-white/5 rounded-2xl p-4 mb-4 min-h-[84px] flex items-center">
+                    <h2 id="questionText" class="text-base sm:text-lg font-extrabold text-white leading-relaxed">
+                        جاري تحميل السؤال...
+                    </h2>
+                </div>
+
+                <!-- خيارات الإجابة -->
+                <div id="optionsContainer" class="flex flex-col gap-2.5 mb-4"></div>
+
+                <!-- معلومة إضافية بعد الإجابة -->
+                <div id="factBox" class="hidden mb-4 p-3 rounded-2xl bg-indigo-950/60 border border-indigo-500/30 text-xs text-indigo-200 flex items-start gap-2.5 leading-relaxed">
+                    <i class="fas fa-lightbulb text-amber-400 text-sm mt-0.5 shrink-0"></i>
+                    <p id="factText"></p>
+                </div>
+
+                <!-- وسائل المساعدة وزر التالي -->
+                <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
+                    <div class="flex items-center gap-2">
+                        <button id="lifeline5050" onclick="use5050()" class="px-3.5 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-white/10 text-indigo-300 font-bold text-xs flex items-center gap-1.5 transition disabled:opacity-30 disabled:pointer-events-none cursor-pointer">
+                            <i class="fas fa-cut text-[11px]"></i>
+                            <span>50:50</span>
+                        </button>
+                        <button id="lifelineTime" onclick="useExtraTime()" class="px-3.5 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-white/10 text-emerald-300 font-bold text-xs flex items-center gap-1.5 transition disabled:opacity-30 disabled:pointer-events-none cursor-pointer">
+                            <i class="fas fa-clock text-[11px]"></i>
+                            <span>+15ث</span>
+                        </button>
+                    </div>
+
+                    <button id="nextBtn" onclick="nextQuestion()" class="hidden px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 font-black text-xs shadow-lg shadow-emerald-500/20 active:scale-95 transition flex items-center gap-1.5 cursor-pointer">
+                        <span>التالي</span>
+                        <i class="fas fa-arrow-left text-[11px]"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- شاشة النتيجة النهائية -->
+            <section id="resultScreen" class="hidden glass-panel rounded-[28px] p-6 text-center animate-fade-up">
+                <div class="w-20 h-20 mx-auto mb-3 rounded-full bg-gradient-to-tr from-indigo-500/20 to-pink-500/20 border border-white/10 flex items-center justify-center animate-float">
+                    <i id="resultIcon" class="fas fa-trophy text-4xl text-amber-400"></i>
+                </div>
+
+                <h2 id="resultTitle" class="text-2xl font-black text-white mb-1">أداء مذهل!</h2>
+                <p id="resultSubtitle" class="text-xs text-slate-400 mb-5">لقد أتممت المسابقة بنجاح.</p>
+
+                <div class="grid grid-cols-3 gap-2.5 mb-6">
+                    <div class="bg-slate-900/70 p-3 rounded-2xl border border-white/5">
+                        <div class="text-[10px] text-slate-400 mb-0.5">النقاط</div>
+                        <div id="finalScore" class="text-xl font-black text-amber-400">0</div>
+                    </div>
+                    <div class="bg-slate-900/70 p-3 rounded-2xl border border-white/5">
+                        <div class="text-[10px] text-slate-400 mb-0.5">الصحيحة</div>
+                        <div id="correctCount" class="text-xl font-black text-emerald-400">0/10</div>
+                    </div>
+                    <div class="bg-slate-900/70 p-3 rounded-2xl border border-white/5">
+                        <div class="text-[10px] text-slate-400 mb-0.5">الدقة</div>
+                        <div id="accuracyRate" class="text-xl font-black text-pink-400">0%</div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-2.5">
+                    <button onclick="resetToHome()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white font-extrabold text-sm shadow-lg shadow-indigo-600/25 active:scale-[0.98] transition flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fas fa-redo text-xs"></i>
+                        <span>تحدي جديد</span>
+                    </button>
+                    <button onclick="copyResult()" class="w-full py-3 rounded-2xl bg-slate-800/80 hover:bg-slate-800 border border-white/10 text-slate-200 font-bold text-sm active:scale-[0.98] transition flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fas fa-share-alt text-xs"></i>
+                        <span>مشاركة النتيجة</span>
+                    </button>
+                </div>
+
+                <div id="copyToast" class="hidden mt-3 text-emerald-400 text-xs font-bold">
+                    <i class="fas fa-check-circle"></i> تم نسخ النتيجة للحافظة!
+                </div>
+            </section>
+
+        </main>
+
+        <!-- التذييل وحفظ الحقوق -->
+        <footer class="text-center py-1">
+            <div class="inline-flex flex-col items-center gap-0.5 px-3.5 py-1.5 rounded-2xl bg-white/[0.03] border border-white/[0.06]" dir="ltr">
+                <div class="flex items-center gap-1.5">
+                    <span class="signature-font text-[10px] font-semibold tracking-[0.18em] text-slate-500">
+                        crafted by
+                    </span>
+                    <span class="signature-font text-[11px] font-extrabold tracking-[0.22em] lowercase text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400">
+                        sana
+                    </span>
+                </div>
+                <span id="copyrightNotice" class="signature-font text-[9px] font-medium tracking-[0.12em] text-slate-500">
+                    © sana. All rights reserved.
+                </span>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        const COPYRIGHT_STATEMENT = "© sana. All rights reserved.";
+
+        // توليد Web App Manifest وأيقونة PNG حقيقية + تسجيل Service Worker لدعم التثبيت الرسمي في Chrome
+        function initInstallablePWA() {
+            try {
+                // 1. رسم أيقونة PNG 512x512 عبر Canvas لأن Chrome يشترط PNG أو SVG مدعوم في Manifest
+                const canvas = document.createElement('canvas');
+                canvas.width = 512;
+                canvas.height = 512;
+                const ctx = canvas.getContext('2d');
+                if (ctx) {
+                    const grad = ctx.createLinearGradient(0, 0, 512, 512);
+                    grad.addColorStop(0, '#1e1b4b');
+                    grad.addColorStop(1, '#070913');
+                    ctx.fillStyle = grad;
+                    ctx.fillRect(0, 0, 512, 512);
+
+                    ctx.strokeStyle = '#818cf8';
+                    ctx.lineWidth = 16;
+                    ctx.strokeRect(24, 24, 464, 464);
+
+                    // رسم تاج ذهبي
+                    ctx.fillStyle = '#fbbf24';
+                    ctx.beginPath();
+                    ctx.moveTo(136, 336);
+                    ctx.lineTo(160, 192);
+                    ctx.lineTo(256, 264);
+                    ctx.lineTo(352, 192);
+                    ctx.lineTo(376, 336);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.fillRect(156, 356, 200, 28);
+                }
+                const pngIconUrl = canvas.toDataURL('image/png');
+                const appleLink = document.getElementById('appleIconLink');
+                if (appleLink) appleLink.href = pngIconUrl;
+
+                // 2. إنشاء ملف Manifest ديناميكي
+                const manifestObj = {
+                    name: "تحدي العباقرة",
+                    short_name: "تحدي العباقرة",
+                    description: "مسابقة ثقافية تفاعلية تضم 320 سؤالاً بمستويات وأقسام متنوعة",
+                    start_url: window.location.href,
+                    scope: "./",
+                    display: "standalone",
+                    orientation: "portrait",
+                    background_color: "#070913",
+                    theme_color: "#070913",
+                    lang: "ar",
+                    dir: "rtl",
+                    icons: [
+                        {
+                            src: pngIconUrl,
+                            sizes: "512x512",
+                            type: "image/png",
+                            purpose: "any maskable"
+                        }
+                    ]
+                };
+
+                const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+                const manifestUrl = URL.createObjectURL(manifestBlob);
+                const manifestLink = document.getElementById('pwaManifestLink');
+                if (manifestLink) {
+                    manifestLink.setAttribute('href', manifestUrl);
+                }
+
+                // 3. تسجيل Service Worker خفيف لتفعيل معايير التثبيت في Chrome
+                if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+                    const swCode = `
+                        self.addEventListener('install', (e) => self.skipWaiting());
+                        self.addEventListener('activate', (e) => self.clients.claim());
+                        self.addEventListener('fetch', (e) => {});
+                    `;
+                    const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                    const swUrl = URL.createObjectURL(swBlob);
+                    navigator.serviceWorker.register(swUrl).catch(() => {});
+                }
+            } catch (e) {
+                // تجاهل في حال عدم دعم المتصفح
+            }
+        }
+
+        // قاعدة الأسئلة الأساسية (124 سؤالاً)
+        const baseQuestions = [
+            { category: "science", categoryName: "علوم وفضاء", question: "ما هو الكوكب الذي يُعرف باسم 'الكوكب الأحمر'؟", options: ["الزهرة", "المريخ", "المشتري", "عطارد"], correct: 1, fact: "يُسمى المريخ بالكوكب الأحمر بسبب وفرة أكسيد الحديد (الصدأ) على سطحه." },
+            { category: "science", categoryName: "علوم وطبيعة", question: "ما هو العنصر الكيميائي الأكثر وفرة في الكون؟", options: ["الأكسجين", "الكربون", "الهيدروجين", "الهيليوم"], correct: 2, fact: "يشكل الهيدروجين حوالي 75% من الكتلة الأولية للكون وهو الوقود الأساسي للنجوم." },
+            { category: "science", categoryName: "جسم الإنسان", question: "كم عدد حجرات قلب الإنسان السليم؟", options: ["حجرتان", "ثلاث حجرات", "أربع حجرات", "خمس حجرات"], correct: 2, fact: "يتكون قلب الإنسان من أربع حجرات: أذين أيمن، أذين أيسر، بطين أيمن، وبطين أيسر." },
+            { category: "science", categoryName: "فيزياء", question: "ما هي وحدة قياس شدة التيار الكهربائي؟", options: ["الفولت", "الأوم", "الواط", "الأمبير"], correct: 3, fact: "سُميت وحدة الأمبير بهذا الاسم نسبة إلى العالم الفرنسي أندريه ماري أمبير." },
+            { category: "science", categoryName: "عالم الحيوان", question: "أي من الكائنات التالية يمتلك ثلاثة قلوب؟", options: ["الأخطبوط", "الدلفين", "القرش", "التمساح"], correct: 0, fact: "يمتلك الأخطبوط ثلاثة قلوب: قلبان يضخان الدم إلى الخياشيم، وقلب ثالث يضخه إلى باقي الجسم." },
+            { category: "science", categoryName: "فضاء وفلك", question: "ما هو أكبر كوكب في المجموعة الشمسية؟", options: ["زحل", "المشتري", "أورانوس", "نبتون"], correct: 1, fact: "المشتري عملاق غازي تفوق كتلته كتلة جميع كواكب المجموعة الشمسية مجتمعة بأكثر من مرتين." },
+            { category: "science", categoryName: "كيمياء", question: "ما هو الرمز الكيميائي لعنصر الذهب؟", options: ["Ag", "Fe", "Au", "Gd"], correct: 2, fact: "يأتي الرمز Au من الكلمة اللاتينية 'Aurum' والتي تعني الفجر الساطع." },
+            { category: "science", categoryName: "جسم الإنسان", question: "ما هو أكبر عضو في جسم الإنسان؟", options: ["الكبد", "الجلد", "الرئتان", "الدماغ"], correct: 1, fact: "الجلد هو أكبر عضو في جسم الإنسان ويشكل خط الدفاع الأول ضد الميكروبات." },
+            { category: "science", categoryName: "نباتات", question: "ما هو الغاز الذي تمتصه النباتات أثناء عملية البناء الضوئي؟", options: ["الأكسجين", "النيتروجين", "ثاني أكسيد الكربون", "الهيدروجين"], correct: 2, fact: "تمتص النباتات ثاني أكسيد الكربون وتطلق الأكسجين بمساعدة ضوء الشمس." },
+            { category: "science", categoryName: "فيزياء", question: "كم تبلغ سرعة الضوء في الفراغ تقريباً؟", options: ["300 ألف كم/ثانية", "150 ألف كم/ثانية", "30 ألف كم/ثانية", "مليون كم/ثانية"], correct: 0, fact: "يقطع الضوء المسافة من الشمس إلى الأرض في حوالي 8 دقائق و20 ثانية." },
+            { category: "science", categoryName: "عالم الحيوان", question: "ما هو أسرع حيوان بري في العالم؟", options: ["الأسد", "الفهد الصياد", "الغزال", "النمر"], correct: 1, fact: "تصل سرعة الفهد الصياد (الشيتا) إلى أكثر من 110 كيلومترات في الساعة لمسافات قصيرة." },
+            { category: "science", categoryName: "كيمياء", question: "ما هو المعدن الوحيد الذي يكون في حالة سائلة في درجة حرارة الغرفة؟", options: ["الرصاص", "القصدير", "الزئبق", "الألمنيوم"], correct: 2, fact: "يظل الزئبق سائلاً في درجة حرارة الغرفة ويُستخدم تقليدياً في موازين الحرارة." },
+            { category: "science", categoryName: "جسم الإنسان", question: "كم عدد العظام في جسم الإنسان البالغ؟", options: ["206 عظمة", "180 عظمة", "250 عظمة", "300 عظمة"], correct: 0, fact: "يولد الإنسان بحوالي 270 عظمة، لكن بعضها يلتحم مع النمو ليصبح العدد 206." },
+            { category: "science", categoryName: "فضاء وفلك", question: "ما هو أقرب كوكب إلى الشمس؟", options: ["الزهرة", "المريخ", "عطارد", "الأرض"], correct: 2, fact: "عطارد هو أقرب الكواكب للشمس وأصغرها حجماً في مجموعتنا الشمسية." },
+            { category: "science", categoryName: "علوم وطبيعة", question: "ما هي المادة الأكثر صلابة في الطبيعة؟", options: ["الحديد", "الألماس", "الكوارتز", "التيتانيوم"], correct: 1, fact: "يتكون الألماس من ذرات الكربون المرتبطة ببنية بلورية فائقة الصلابة." },
+            { category: "science", categoryName: "أحياء", question: "أي فيتامين ينتجه الجلد عند التعرض لأشعة الشمس؟", options: ["فيتامين C", "فيتامين A", "فيتامين D", "فيتامين B12"], correct: 2, fact: "فيتامين D ضروري جداً لصحة العظام وامتصاص الكالسيوم في الجسم." },
+            { category: "science", categoryName: "عالم الحيوان", question: "ما هو أكبر حيوان على وجه الأرض؟", options: ["الفيل الأفريقي", "الحوت الأزرق", "القرش الأبيض", "الزرافة"], correct: 1, fact: "يمكن أن يصل طول الحوت الأزرق إلى 30 متراً ووزنه إلى أكثر من 170 طناً." },
+            { category: "science", categoryName: "طب وصحة", question: "ما هي فصيلة الدم التي تُعرف بأنها 'المعطي العام'؟", options: ["A+", "AB+", "O-", "B-"], correct: 2, fact: "تُسمى فصيلة O سالب بالمعطي العام لأن خلاياها تخلو من المستضدات التي تسبب رفض الدم." },
+            { category: "science", categoryName: "طب وصحة", question: "أي عضو في جسم الإنسان يفرز هرمون الإنسولين؟", options: ["الكبد", "البنكرياس", "الطحال", "الكلى"], correct: 1, fact: "يفرز البنكرياس الإنسولين لتنظيم مستوى السكر (الجلوكوز) في الدم." },
+            { category: "science", categoryName: "كيمياء", question: "ما هو الغاز المسؤول عن رائحة البيض الفاسد؟", options: ["أول أكسيد الكربون", "كبريتيد الهيدروجين", "الميثان", "الأمونيا"], correct: 1, fact: "كبريتيد الهيدروجين غاز عديم اللون يتميز برائحته النفاذة التي تشبه البيض الفاسد." },
+            { category: "science", categoryName: "فضاء وفلك", question: "ما اسم المجرة التي تقع فيها مجموعتنا الشمسية؟", options: ["أندروميدا", "درب التبانة", "المثلث", "سحابة ماجلان"], correct: 1, fact: "تحتوي مجرة درب التبانة على ما بين 100 إلى 400 مليار نجم." },
+            { category: "science", categoryName: "عالم الطيور", question: "ما هو الطائر الوحيد الذي يستطيع الطيران إلى الخلف؟", options: ["النسر", "الطنان", "البومة", "البطريق"], correct: 1, fact: "يستطيع طائر الطنان تحريك أجنحته بسرعة تصل إلى 80 مرة في الثانية، مما يتيح له الطيران للخلف." },
+            { category: "science", categoryName: "علوم وطبيعة", question: "ما هو الغاز الأكثر وجوداً في الغلاف الجوي للأرض؟", options: ["الأكسجين", "النيتروجين", "ثاني أكسيد الكربون", "الأرغون"], correct: 1, fact: "يشكل النيتروجين حوالي 78% من الغلاف الجوي للأرض، بينما يشكل الأكسجين 21%." },
+            { category: "science", categoryName: "فيزياء", question: "من هو العالم الذي اكتشف قانون الجاذبية الأرضية؟", options: ["ألبرت أينشتاين", "إسحاق نيوتن", "غاليليو غاليلي", "مايكل فاراداي"], correct: 1, fact: "صاغ نيوتن قانون الجذب العام عام 1687 بعد ملاحظاته لسقوط الأجسام نحو الأرض." },
+            { category: "science", categoryName: "جسم الإنسان", question: "أين توجد أصغر عظمة في جسم الإنسان؟", options: ["في الأنف", "في الأذن الوسطى", "في الإصبع الصغير", "في الرسغ"], correct: 1, fact: "عظمة 'الركاب' في الأذن الوسطى هي أصغر عظمة في الجسم ويبلغ طولها حوالي 3 ملم فقط." },
+            { category: "science", categoryName: "كيمياء", question: "ما هو الرقم الهيدروجيني (pH) للماء النقي؟", options: ["5", "7", "9", "14"], correct: 1, fact: "الرقم 7 يمثل الوسط المتعادل؛ أقل منه يُعد حمضياً وأعلى منه يُعد قلوياً." },
+            { category: "science", categoryName: "فضاء وفلك", question: "أي كوكب في المجموعة الشمسية يمتلك حلقات ضخمة وواضحة حوله؟", options: ["المريخ", "زحل", "عطارد", "الزهرة"], correct: 1, fact: "تتكون حلقات زحل الشهيرة من مليارات القطع من الجليد والصخور والغبار." },
+            { category: "science", categoryName: "علوم وطب", question: "من هو مكتشف البنسلين (أول مضاد حيوي)؟", options: ["لويس باستور", "ألكسندر فليمنغ", "روبرت كوخ", "إدوارد جينر"], correct: 1, fact: "اكتشف العالم الاسكتلندي ألكسندر فليمنغ البنسلين بالصدفة عام 1928." },
+            { category: "science", categoryName: "عالم الحيوان", question: "كم عدد أرجل العنكبوت؟", options: ["6 أرجل", "8 أرجل", "10 أرجل", "12 رجلاً"], correct: 1, fact: "تُصنف العناكب ضمن العنكبيات وليس الحشرات لأن لها 8 أرجل بدلاً من 6." },
+            { category: "science", categoryName: "فضاء وفلك", question: "ما هو الكوكب الأكثر سخونة في المجموعة الشمسية؟", options: ["عطارد", "الزهرة", "المريخ", "المشتري"], correct: 1, fact: "رغم أن عطارد أقرب للشمس، إلا أن الزهرة أكثر سخونة بسبب غلافه الجوي الكثيف الذي يحبس الحرارة." },
+            { category: "science", categoryName: "فيزياء", question: "ما هي وحدة قياس القوة في النظام الدولي؟", options: ["الجول", "النيوتن", "الباسكال", "الهرتز"], correct: 1, fact: "سُميت وحدة النيوتن تكريماً للعالم الإنجليزي إسحاق نيوتن." },
+            { category: "science", categoryName: "أحياء", question: "ما هي المادة الخضراء التي تعطي النباتات لونها وتساعد في البناء الضوئي؟", options: ["الكاروتين", "الكلوروفيل", "الميلانين", "الهيموغلوبين"], correct: 1, fact: "يمتص الكلوروفيل (اليخضور) الطاقة الضوئية من الشمس لتحويلها إلى طاقة كيميائية." },
+            { category: "science", categoryName: "جسم الإنسان", question: "كم عدد الأسنان الدائمة لدى الإنسان البالغ؟", options: ["28 سناً", "30 سناً", "32 سناً", "36 سناً"], correct: 2, fact: "تشمل الأسنان الدائمة القواطع والأنياب والضواحك والأضراس بما فيها أضراس العقل." },
+            { category: "science", categoryName: "علوم الأرض", question: "ما اسم المقياس المستخدم لقياس قوة الزلازل؟", options: ["مقياس بوفورت", "مقياس ريختر", "مقياس كلفن", "مقياس فهرنهايت"], correct: 1, fact: "طور تشارلز ريختر هذا المقياس عام 1935 لقياس الطاقة المنبعثة من الزلازل." },
+            { category: "science", categoryName: "عالم الحيوان", question: "أي حيوان يستطيع النوم وإحدى عينيه مفتوحة؟", options: ["الدلفين", "الأسد", "الفيل", "الكنغر"], correct: 0, fact: "ينام الدلفين بنصف دماغه فقط في كل مرة ليتمكن من الصعود للسطح والتنفس ومراقبة الخطر." },
+            { category: "science", categoryName: "طب وصحة", question: "ما هو البروتين المسؤول عن نقل الأكسجين في خلايا الدم الحمراء؟", options: ["الكولاجين", "الهيموغلوبين", "الكيراتين", "الألبومين"], correct: 1, fact: "يحتوي الهيموغلوبين على الحديد وهو ما يمنح الدم لونه الأحمر المميز." },
+            { category: "science", categoryName: "كيمياء", question: "ما هو الاسم الشائع لمركب كلوريد الصوديوم (NaCl)؟", options: ["السكر", "ملح الطعام", "صودا الخبز", "الخل"], correct: 1, fact: "كلوريد الصوديوم هو الملح الأساسي الذي نستخدمه في الطعام والموجود بكثرة في مياه البحار." },
+            { category: "science", categoryName: "فضاء وفلك", question: "كم تستغرق الأرض لتدور دورة كاملة حول محورها؟", options: ["24 ساعة", "30 يوماً", "365 يوماً", "12 ساعة"], correct: 0, fact: "ينتج عن دوران الأرض حول محورها تعاقب الليل والنهار." },
+            { category: "science", categoryName: "فيزياء", question: "ما هو الجهاز الذي يستخدم لقياس الضغط الجوي؟", options: ["الترمومتر", "البارومتر", "الأميتر", "المانومتر"], correct: 1, fact: "اخترع العالم الإيطالي إيفانجيليستا توريشيلي البارومتر عام 1643." },
+            { category: "science", categoryName: "عالم البحار", question: "كم عدد أذرع الأخطبوط؟", options: ["6 أذرع", "8 أذرع", "10 أذرع", "12 ذراعاً"], correct: 1, fact: "تحتوي أذرع الأخطبوط الثمانية على ممصات حساسة جداً للتذوق واللمس." },
+
+            { category: "history", categoryName: "جغرافيا العالم", question: "ما هو أطول نهر في العالم؟", options: ["نهر الأمازون", "نهر النيل", "نهر المسيسيبي", "نهر اليانغتسي"], correct: 1, fact: "يبلغ طول نهر النيل حوالي 6,650 كيلومتراً ويمر عبر 11 دولة أفريقية." },
+            { category: "history", categoryName: "تاريخ وحضارات", question: "في أي دولة تقع مدينة 'البتراء' الأثرية المنحوتة في الصخر؟", options: ["سوريا", "مصر", "الأردن", "لبنان"], correct: 2, fact: "تُعرف البتراء بالمدينة الوردية، وقد بناها الأنباط في جنوب الأردن وهي من عجائب الدنيا السبع الجديدة." },
+            { category: "history", categoryName: "جغرافيا", question: "ما هي أكبر قارة في العالم من حيث المساحة؟", options: ["أفريقيا", "أمريكا الشمالية", "أوروبا", "آسيا"], correct: 3, fact: "تغطي قارة آسيا حوالي 30% من مساحة اليابسة على كوكب الأرض." },
+            { category: "history", categoryName: "تاريخ حديث", question: "في أي عام هبط أول إنسان على سطح القمر؟", options: ["1965", "1969", "1972", "1959"], correct: 1, fact: "كان رائد الفضاء الأمريكي نيل أرمسترونغ أول من مشى على سطح القمر ضمن رحلة أبولو 11 في يوليو 1969." },
+            { category: "history", categoryName: "عواصم الدول", question: "ما هي عاصمة أستراليا؟", options: ["سيدني", "ملبورن", "كانبرا", "بيرث"], correct: 2, fact: "تم اختيار كانبرا عاصمة لأستراليا عام 1908 كحل وسط بين المدينتين المتنافستين سيدني وملبورن." },
+            { category: "history", categoryName: "تاريخ إسلامي", question: "من هو القائد المسلم الذي فتح الأندلس؟", options: ["صلاح الدين الأيوبي", "طارق بن زياد", "خالد بن الوليد", "عمرو بن العاص"], correct: 1, fact: "عبر طارق بن زياد المضيق الذي سُمي باسمه (جبل طارق) عام 711 ميلادي." },
+            { category: "history", categoryName: "جغرافيا", question: "ما هي أصغر دولة في العالم من حيث المساحة؟", options: ["موناكو", "الفاتيكان", "سان مارينو", "المالديف"], correct: 1, fact: "تقع دولة الفاتيكان داخل مدينة روما الإيطالية وتبلغ مساحتها حوالي 0.44 كيلومتر مربع." },
+            { category: "history", categoryName: "معالم العالم", question: "أين يقع 'تاج محل' الشهير؟", options: ["باكستان", "إيران", "الهند", "تركيا"], correct: 2, fact: "بناه الإمبراطور المغولي شاه جهان في مدينة أغرا بالهند تخليداً لذكرى زوجته ممتاز محل." },
+            { category: "history", categoryName: "جغرافيا", question: "ما هو أعمق محيط في العالم؟", options: ["المحيط الأطلسي", "المحيط الهندي", "المحيط الهادئ", "المحيط المتجمد الشمالي"], correct: 2, fact: "يضم المحيط الهادئ خندق ماريانا الذي يصل عمقه إلى حوالي 11 كيلومتراً تحت سطح البحر." },
+            { category: "history", categoryName: "عواصم الدول", question: "ما هي عاصمة كندا؟", options: ["تورونتو", "فانكوفر", "مونتريال", "أوتاوا"], correct: 3, fact: "تقع أوتاوا في مقاطعة أونتاريو وهي المركز السياسي والإداري لكندا." },
+            { category: "history", categoryName: "جغرافيا", question: "ما هي أكبر صحراء حارة في العالم؟", options: ["صحراء الربع الخالي", "الصحراء الكبرى", "صحراء جوبي", "صحراء كالاهاري"], correct: 1, fact: "تمتد الصحراء الكبرى في شمال أفريقيا على مساحة تقارب مساحة الولايات المتحدة الأمريكية." },
+            { category: "history", categoryName: "تاريخ وحضارات", question: "أي حضارة قديمة اشتهرت ببناء الأهرامات في الجيزة؟", options: ["الحضارة البابلية", "الحضارة الفرعونية", "الحضارة الرومانية", "الحضارة الفينيقية"], correct: 1, fact: "يُعد الهرم الأكبر (خوفو) العجيبة الوحيدة الباقية من عجائب الدنيا السبع القديمة." },
+            { category: "history", categoryName: "جغرافيا", question: "ما هي أعلى قمة جبلية في العالم؟", options: ["قمة كليمنجارو", "قمة إيفرست", "قمة مونت بلانك", "قمة K2"], correct: 1, fact: "تقع قمة إيفرست في سلسلة جبال الهيمالايا ويبلغ ارتفاعها 8,848 متراً فوق مستوى سطح البحر." },
+            { category: "history", categoryName: "تاريخ حديث", question: "في أي عام انتهت الحرب العالمية الثانية؟", options: ["1939", "1942", "1945", "1950"], correct: 2, fact: "استمرت الحرب العالمية الثانية ست سنوات من عام 1939 حتى عام 1945." },
+            { category: "history", categoryName: "عواصم الدول", question: "ما هي عاصمة اليابان؟", options: ["كيوتو", "أوساكا", "طوكيو", "هيروشيما"], correct: 2, fact: "تُعد طوكيو واحدة من أكثر المدن اكتظاظاً بالسكان وتطوراً تكنولوجياً في العالم." },
+            { category: "history", categoryName: "جغرافيا", question: "أي مضيق يربط بين البحر الأحمر وخليج عدن؟", options: ["مضيق هرمز", "مضيق باب المندب", "مضيق جبل طارق", "مضيق البوسفور"], correct: 1, fact: "يُعد مضيق باب المندب ممراً مائياً استراتيجياً هاماً للتجارة العالمية." },
+            { category: "history", categoryName: "حضارات", question: "ما هي المدينة التي كانت تُعرف قديماً باسم 'القسطنطينية'؟", options: ["أثينا", "إسطنبول", "روما", "دمشق"], correct: 1, fact: "فتحها السلطان العثماني محمد الفاتح عام 1453م وتُعرف اليوم باسم إسطنبول." },
+            { category: "history", categoryName: "جغرافيا", question: "ما هي أكبر جزيرة في العالم؟", options: ["مدغشقر", "غرينلاند", "بورنيو", "سومطرة"], correct: 1, fact: "تبلغ مساحة غرينلاند أكثر من 2.1 مليون كيلومتر مربع وتقع بين المحيط المتجمد الشمالي والأطلسي." },
+            { category: "history", categoryName: "معالم العالم", question: "في أي دولة تقع مدينة 'ماتشو بيتشو' الأثرية؟", options: ["المكسيك", "بيرو", "تشيلي", "البرازيل"], correct: 1, fact: "بنت حضارة الإنكا مدينة ماتشو بيتشو في القرن الخامس عشر على قمة جبلية في جبال الأنديز." },
+            { category: "history", categoryName: "جغرافيا", question: "ما هو أكثر البحار ملوحة في العالم؟", options: ["البحر الأحمر", "البحر الميت", "البحر الأسود", "بحر قزوين"], correct: 1, fact: "تزيد ملوحة البحر الميت بحوالي 9 مرات عن ملوحة المحيطات العادية مما يجعل الطفو فيه سهلاً." },
+            { category: "history", categoryName: "عواصم الدول", question: "ما هي عاصمة البرازيل؟", options: ["ريو دي جانيرو", "ساو باولو", "برازيليا", "سلفادور"], correct: 2, fact: "تم بناء مدينة برازيليا خصيصاً لتكون العاصمة الحديثة للبرازيل وافتتحت عام 1960." },
+            { category: "history", categoryName: "تاريخ إسلامي", question: "من هو الخليفة العباسي الذي أسس 'بيت الحكمة' في بغداد؟", options: ["أبو جعفر المنصور", "هارون الرشيد", "المأمون", "المعتصم"], correct: 1, fact: "أسس هارون الرشيد بيت الحكمة وازدهر في عهد ابنه المأمون كأكبر مركز للترجمة والعلوم." },
+            { category: "history", categoryName: "جغرافيا", question: "أي دولة تضم أكبر عدد من الجزر في العالم؟", options: ["إندونيسيا", "الفلبين", "السويد", "اليابان"], correct: 2, fact: "تمتلك السويد أكثر من 267,000 جزيرة، تليها النرويج وفنلندا." },
+            { category: "history", categoryName: "تاريخ", question: "في أي عام غرقت سفينة 'تايتانيك' الشهيرة؟", options: ["1905", "1912", "1918", "1923"], correct: 1, fact: "غرقت تايتانيك في أبريل 1912 في شمال المحيط الأطلسي بعد اصطدامها بجبل جليدي." },
+            { category: "history", categoryName: "عواصم الدول", question: "ما هي عاصمة سويسرا؟", options: ["زيورخ", "جنيف", "برن", "بازل"], correct: 2, fact: "تُعد برن العاصمة الفيدرالية لسويسرا وتشتهر بمدينتها القديمة المدرجة في اليونسكو." },
+            { category: "history", categoryName: "جغرافيا", question: "ما هي الدولة التي يمر بها خط الاستواء ومدار الجدي معاً؟", options: ["الأرجنتين", "البرازيل", "أستراليا", "كولومبيا"], correct: 1, fact: "البرازيل هي الدولة الوحيدة في العالم التي يمر بها خط الاستواء ومدار الجدي." },
+            { category: "history", categoryName: "حضارات", question: "أين نشأت حضارة بلاد ما بين النهرين؟", options: ["مصر", "العراق", "اليونان", "الهند"], correct: 1, fact: "نشأت حضارات سومر وبابل وآشور بين نهري دجلة والفرات في العراق القديم." },
+            { category: "history", categoryName: "جغرافيا", question: "ما هي أطول سلسلة جبال فوق سطح الأرض؟", options: ["جبال الهيمالايا", "جبال الأنديز", "جبال الألب", "جبال روكي"], correct: 1, fact: "تمتد جبال الأنديز على طول الساحل الغربي لأمريكا الجنوبية لمسافة 7,000 كيلومتر." },
+            { category: "history", categoryName: "معالم العالم", question: "في أي مدينة يقع 'برج بيزا المائل'؟", options: ["روما", "بيزا", "فلورنسا", "البندقية"], correct: 1, fact: "بدأ البرج بالميلان أثناء بنائه في القرن الثاني عشر بسبب ليونة التربة تحته." },
+            { category: "history", categoryName: "تاريخ", question: "من هو الرحالة العربي الشهير الذي طاف العالم الإسلامي وكتب 'تحفة النظار'؟", options: ["ابن خلدون", "ابن بطوطة", "الإدريسي", "المسعودي"], correct: 1, fact: "قطع ابن بطوطة أكثر من 120,000 كيلومتر في رحلاته التي استمرت قرابة 30 عاماً." },
+            { category: "history", categoryName: "عواصم الدول", question: "ما هي عاصمة تركيا؟", options: ["إسطنبول", "أنقرة", "إزمير", "بورصة"], correct: 1, fact: "أصبحت أنقرة عاصمة لتركيا عام 1923 بدلاً من إسطنبول." },
+            { category: "history", categoryName: "جغرافيا", question: "ما هي أكبر دولة في العالم من حيث المساحة؟", options: ["كندا", "الصين", "روسيا", "الولايات المتحدة"], correct: 2, fact: "تمتد روسيا عبر قارتي أوروبا وآسيا وتغطي أكثر من 17 مليون كيلومتر مربع." },
+            { category: "history", categoryName: "تاريخ", question: "من هو أول رئيس للولايات المتحدة الأمريكية؟", options: ["أبراهام لينكولن", "جورج واشنطن", "توماس جيفرسون", "جون آدامز"], correct: 1, fact: "تولى جورج واشنطن الرئاسة عام 1789 وسُميت العاصمة الأمريكية باسمه." },
+            { category: "history", categoryName: "جغرافيا", question: "ما هي القناة المائية التي تربط البحر الأبيض المتوسط بالبحر الأحمر؟", options: ["قناة بنما", "قناة السويس", "قناة كيل", "قناة كورنث"], correct: 1, fact: "افتتحت قناة السويس في مصر عام 1869 وتُعد شرياناً رئيسياً للتجارة البحرية." },
+            { category: "history", categoryName: "حضارات", question: "ما هي الكتابة القديمة التي استخدمها المصريون القدماء؟", options: ["المسمارية", "الهيروغليفية", "الفينيقية", "اللاتينية"], correct: 1, fact: "تم فك رموز الكتابة الهيروغليفية بعد اكتشاف حجر رشيد عام 1799." },
+            { category: "history", categoryName: "جغرافيا", question: "أي دولة تُلقب بـ 'أرض الشمس المشرقة'؟", options: ["كوريا الجنوبية", "الصين", "اليابان", "تايلاند"], correct: 2, fact: "تُسمى اليابان 'نيهون' باليابانية، وهو ما يعني حرفياً منشأ الشمس أو أرض الشمس المشرقة." },
+            { category: "history", categoryName: "عواصم الدول", question: "ما هي عاصمة المغرب؟", options: ["الدار البيضاء", "مراكش", "الرباط", "فاس"], correct: 2, fact: "تقع مدينة الرباط على ساحل المحيط الأطلسي عند مصب نهر أبي رقراق." },
+            { category: "history", categoryName: "معالم العالم", question: "أين يقع 'تمثال الحرية' الشهير؟", options: ["واشنطن", "نيويورك", "لوس أنجلوس", "شيكاغو"], correct: 1, fact: "أهدت فرنسا تمثال الحرية للولايات المتحدة عام 1886 ووضع في ميناء نيويورك." },
+            { category: "history", categoryName: "جغرافيا", question: "ما هو أكبر خليج في العالم؟", options: ["الخليج العربي", "خليج البنغال", "خليج المكسيك", "خليج هدسون"], correct: 1, fact: "يقع خليج البنغال في الجزء الشمالي الشرقي من المحيط الهندي." },
+            { category: "history", categoryName: "تاريخ", question: "ما اسم المعركة التي انتصر فيها صلاح الدين الأيوبي واستعاد القدس؟", options: ["معركة عين جالوت", "معركة حطين", "معركة اليرموك", "معركة القادسية"], correct: 1, fact: "وقعت معركة حطين عام 1187م وكانت نقطة تحول حاسمة في تحرير بيت المقدس." },
+            { category: "history", categoryName: "جغرافيا", question: "أي دولة أوروبية تشتهر بطواحين الهواء وزهور التوليب؟", options: ["بلجيكا", "هولندا", "الدنمارك", "النمسا"], correct: 1, fact: "تُعد هولندا أكبر مصدر لزهور التوليب في العالم وتشتهر بقنواتها المائية." },
+            { category: "history", categoryName: "عواصم الدول", question: "ما هي عاصمة إسبانيا؟", options: ["برشلونة", "مدريد", "إشبيلية", "فالنسيا"], correct: 1, fact: "تقع مدريد في وسط إسبانيا وهي أعلى عاصمة في الاتحاد الأوروبي ارتفاعاً عن سطح البحر." },
+
+            { category: "general", categoryName: "فنون عالمية", question: "من هو الفنان الذي رسم لوحة 'الموناليزا' الشهيرة؟", options: ["بابلو بيكاسو", "فينسنت فان جوخ", "ليوناردو دا فينشي", "مايكل أنجلو"], correct: 2, fact: "رسم دا فينشي الموناليزا في القرن السادس عشر، وهي معروضة حالياً في متحف اللوفر بباريس." },
+            { category: "general", categoryName: "أدب ولغة", question: "من هو الكاتب العربي الحائز على جائزة نوبل في الأدب عام 1988؟", options: ["طه حسين", "نجيب محفوظ", "توفيق الحكيم", "محمود درويش"], correct: 1, fact: "نجيب محفوظ هو أول أديب عربي يفوز بجائزة نوبل في الأدب، ومن أشهر أعماله 'الثلاثية'." },
+            { category: "general", categoryName: "رياضة", question: "كم عدد اللاعبين في فريق كرة السلة الواحد داخل الملعب؟", options: ["5 لاعبين", "6 لاعبين", "7 لاعبين", "11 لاعباً"], correct: 0, fact: "يتكون كل فريق في كرة السلة من 5 لاعبين أساسيين داخل الملعب في نفس الوقت." },
+            { category: "general", categoryName: "معلومات عامة", question: "ما هي اللغة الرسمية في البرازيل؟", options: ["الإسبانية", "البرتغالية", "الفرنسية", "الإنجليزية"], correct: 1, fact: "البرازيل هي الدولة الوحيدة الناطقة بالبرتغالية في الأمريكتين بسبب الاستعمار البرتغالي السابق." },
+            { category: "general", categoryName: "تقنية وابتكار", question: "ماذا تعني اختصاراً حروف 'CPU' في الحاسوب؟", options: ["وحدة المعالجة المركزية", "وحدة التخزين الرئيسية", "بطاقة الرسوميات", "ذاكرة الوصول العشوائي"], correct: 0, fact: "تُعد وحدة المعالجة المركزية (Central Processing Unit) بمثابة العقل المدبر لجهاز الحاسوب." },
+            { category: "general", categoryName: "اختراعات", question: "من هو مخترع المصباح الكهربائي العملي؟", options: ["نيكولا تسلا", "توماس إديسون", "ألكسندر غراهام بيل", "غوليلمو ماركوني"], correct: 1, fact: "نجح توماس إديسون في تطوير مصباح كهربائي متوهج يدوم طويلاً عام 1879." },
+            { category: "general", categoryName: "رياضة", question: "كل كم سنة تُقام بطولة كأس العالم لكرة القدم؟", options: ["سنتين", "3 سنوات", "4 سنوات", "5 سنوات"], correct: 2, fact: "انطلقت أول بطولة لكأس العالم في الأوروغواي عام 1930 وتُقام كل أربع سنوات." },
+            { category: "general", categoryName: "لغة عربية", question: "كم عدد حروف اللغة العربية؟", options: ["26 حرفاً", "28 حرفاً", "29 حرفاً", "30 حرفاً"], correct: 1, fact: "تُسمى اللغة العربية بلغة الضاد لاحتوائها على حرف الضاد الذي يميزها عن غيرها." },
+            { category: "general", categoryName: "فنون وموسيقى", question: "كم عدد الأوتار في آلة العود الشرقية التقليدية؟", options: ["4 أوتار", "5 أوتار مزدوجة", "7 أوتار", "8 أوتار"], correct: 1, fact: "يتكون العود التقليدي من 5 أوتار مزدوجة (10 أوتار) وقد يُضاف إليه وتر سادس." },
+            { category: "general", categoryName: "معلومات عامة", question: "ما هي العملة الرسمية لدولة اليابان؟", options: ["اليوان", "الوون", "الين", "الباهت"], correct: 2, fact: "الين الياباني هو ثالث أكثر العملات تداولاً في سوق الصرف الأجنبي بعد الدولار واليورو." },
+            { category: "general", categoryName: "رياضة", question: "كم عدد حلقات العلم الأولمبي؟", options: ["4 حلقات", "5 حلقات", "6 حلقات", "7 حلقات"], correct: 1, fact: "ترمز الحلقات الخمس المتشابكة إلى اتحاد القارات الخمس المأهولة في العالم." },
+            { category: "general", categoryName: "أدب عالمي", question: "من هو مؤلف مسرحية 'هاملت' الشهيرة؟", options: ["تشارلز ديكنز", "ويليام شكسبير", "فيكتور هوغو", "ليو تولستوي"], correct: 1, fact: "يُعتبر الكاتب الإنجليزي ويليام شكسبير أعظم كاتب مسرحي في التاريخ." },
+            { category: "general", categoryName: "اختراعات", question: "من هو مخترع الهاتف؟", options: ["ألكسندر غراهام بيل", "جون لوجي بيرد", "الأخوان رايت", "لويس باستور"], correct: 0, fact: "حصل ألكسندر غراهام بيل على براءة اختراع الهاتف عام 1876." },
+            { category: "general", categoryName: "معلومات عامة", question: "ما هو الحيوان الذي يُلقب بـ 'سفينة الصحراء'؟", options: ["الحصان", "الجمل", "المها العربي", "النعامة"], correct: 1, fact: "يستطيع الجمل تحمل العطش لأسابيع وتخزين الدهون في سنامه كمصدر للطاقة." },
+            { category: "general", categoryName: "فنون", question: "من هو الرسام الهولندي الشهير الذي رسم لوحة 'ليلة النجوم'؟", options: ["رامبرانت", "فينسنت فان جوخ", "كلود مونيه", "سلفادور دالي"], correct: 1, fact: "رسم فان جوخ لوحة 'ليلة النجوم' عام 1889 وهي من أشهر اللوحات في الفن الحديث." },
+            { category: "general", categoryName: "تقنية", question: "من هو مؤسس شركة مايكروسوفت الشهيرة؟", options: ["ستيف جوبز", "بيل غيتس", "إيلون ماسك", "مارك زوكربيرغ"], correct: 1, fact: "أسس بيل غيتس شركة مايكروسوفت مع صديقه بول ألين عام 1975." },
+            { category: "general", categoryName: "معلومات عامة", question: "كم عدد ألوان قوس قزح؟", options: ["5 ألوان", "6 ألوان", "7 ألوان", "8 ألوان"], correct: 2, fact: "ألوان الطيف السبعة هي: الأحمر، البرتقالي، الأصفر، الأخضر، الأزرق، النيلي، والبنفسجي." },
+            { category: "general", categoryName: "شطرنج وذكاء", question: "كم عدد المربعات في رقعة الشطرنج القياسية؟", options: ["32 مربعاً", "48 مربعاً", "64 مربعاً", "81 مربعاً"], correct: 2, fact: "تتكون رقعة الشطرنج من 8 صفوف و8 أعمدة بإجمالي 64 مربعاً بالتناوب بين الفاتح والداكن." },
+            { category: "general", categoryName: "لغة عربية", question: "ماذا يُسمى صوت الأسد في اللغة العربية؟", options: ["صهيل", "زئير", "عواء", "نقيق"], correct: 1, fact: "يمكن سماع زئير الأسد من مسافة تصل إلى 8 كيلومترات في الليل." },
+            { category: "general", categoryName: "أدب عربي", question: "من هو الشاعر العربي الملقب بـ 'أمير الشعراء'؟", options: ["المتنبي", "أحمد شوقي", "حافظ إبراهيم", "نزار قباني"], correct: 1, fact: "بويع الشاعر المصري أحمد شوقي بإمارة الشعر العربي عام 1927." },
+            { category: "general", categoryName: "رياضة", question: "ما هو المنتخب الأكثر فوزاً ببطولة كأس العالم لكرة القدم؟", options: ["ألمانيا", "الأرجنتين", "البرازيل", "إيطاليا"], correct: 2, fact: "فاز المنتخب البرازيلي بكأس العالم 5 مرات (1958، 1962، 1970، 1994، 2002)." },
+            { category: "general", categoryName: "موسيقى", question: "كم عدد مفاتيح البيانو القياسي الحديث؟", options: ["66 مفتاحاً", "76 مفتاحاً", "88 مفتاحاً", "96 مفتاحاً"], correct: 2, fact: "يتكون البيانو القياسي من 52 مفتاحاً أبيض و36 مفتاحاً أسود." },
+            { category: "general", categoryName: "تقنية", question: "في أي عام تأسس محرك البحث الشهير 'جوجل' (Google)؟", options: ["1994", "1998", "2001", "2004"], correct: 1, fact: "أسس لاري بايج وسيرغي برين شركة جوجل في سبتمبر 1998 أثناء دراستهما بجامعة ستانفورد." },
+            { category: "general", categoryName: "معلومات عامة", question: "ما هي العملة الرسمية للمملكة المتحدة (بريطانيا)؟", options: ["اليورو", "الدولار", "الجنيه الإسترليني", "الفرنك"], correct: 2, fact: "الجنيه الإسترليني هو أقدم عملة لا تزال قيد الاستخدام المستمر في العالم." },
+            { category: "general", categoryName: "أدب عالمي", question: "من هو مؤلف رواية 'البؤساء' الشهيرة؟", options: ["ألكسندر دوما", "فيكتور هوغو", "غوستاف فلوبير", "أونوريه دي بلزاك"], correct: 1, fact: "نُشرت رواية البؤساء للكاتب الفرنسي فيكتور هوغو عام 1862 وتُعد من روائع الأدب العالمي." },
+            { category: "general", categoryName: "رياضة", question: "كم عدد اللاعبين في فريق كرة الطائرة داخل الملعب؟", options: ["5 لاعبين", "6 لاعبين", "7 لاعبين", "9 لاعبين"], correct: 1, fact: "يتكون كل فريق في كرة الطائرة من 6 لاعبين يتبادلون المراكز في اتجاه عقارب الساعة." },
+            { category: "general", categoryName: "اختراعات", question: "من هما الأخوان اللذان نجحا في أول رحلة طيران بمحرك في التاريخ؟", options: ["الأخوان لوميير", "الأخوان رايت", "الأخوان غريم", "الأخوان مونغولفييه"], correct: 1, fact: "حقق أورفيل وويلبر رايت أول رحلة طيران ناجحة عام 1903 في ولاية كارولينا الشمالية." },
+            { category: "general", categoryName: "معلومات عامة", question: "كم عدد أيام السنة الكبيسة؟", options: ["364 يوماً", "365 يوماً", "366 يوماً", "367 يوماً"], correct: 2, fact: "تأتي السنة الكبيسة كل 4 سنوات ويُضاف فيها يوم 29 فبراير لتعويض ربع اليوم السنوي." },
+            { category: "general", categoryName: "فنون", question: "في أي مدينة يقع متحف 'اللوفر' الشهير؟", options: ["لندن", "باريس", "مدريد", "روما"], correct: 1, fact: "متحف اللوفر في باريس هو أكبر متحف فني في العالم وأكثرها زيارة." },
+            { category: "general", categoryName: "لغة عربية", question: "ماذا يُسمى بيت النحل؟", options: ["عرين", "خلية", "وكر", "جحر"], correct: 1, fact: "تُبنى خلية النحل من شمع العسل على شكل أشكال سداسية متقنة الهندسة." },
+            { category: "general", categoryName: "تقنية", question: "ماذا تعني اختصاراً حروف 'Wi-Fi'؟", options: ["Wireless Fidelity", "Wide Fiber", "Web Finder", "World File"], correct: 0, fact: "تُستخدم تقنية الواي فاي لربط الأجهزة بشبكة الإنترنت لاسلكياً عبر موجات الراديو." },
+            { category: "general", categoryName: "أدب عربي", question: "من هو صاحب كتاب 'الأيام'؟", options: ["عباس محمود العقاد", "طه حسين", "مصطفى لطفي المنفلوطي", "جبران خليل جبران"], correct: 1, fact: "يروي طه حسين في كتاب 'الأيام' سيرته الذاتية بأسلوب أدبي بديع." },
+            { category: "general", categoryName: "رياضة", question: "في أي رياضة يُستخدم مصطلح 'ضربة جزاء' و'تسلل'؟", options: ["كرة السلة", "كرة القدم", "التنس", "السباحة"], correct: 1, fact: "تُعد كرة القدم الرياضة الأكثر شعبية ومتابعة في جميع أنحاء العالم." },
+            { category: "general", categoryName: "معلومات عامة", question: "ما هي اللغة التي يتحدث بها أكبر عدد من السكان كلغة أم في العالم؟", options: ["الإنجليزية", "الإسبانية", "الصينية (الماندرين)", "الهندية"], correct: 2, fact: "يتحدث أكثر من 900 مليون شخص لغة الماندرين الصينية كلغة أم." },
+            { category: "general", categoryName: "فنون", question: "من هو النحات الإيطالي الذي نحت تمثال 'داود' الشهير؟", options: ["ليوناردو دا فينشي", "مايكل أنجلو", "رافائيل", "دوناتيلو"], correct: 1, fact: "نحت مايكل أنجلو هذا التمثال من قطعة واحدة من الرخام بين عامي 1501 و1504." },
+            { category: "general", categoryName: "علوم وابتكار", question: "من هو العالم الذي اخترع الديناميت وأسس جائزة عالمية باسمه؟", options: ["ألفريد نوبل", "توماس إديسون", "نيكولا تسلا", "جيمس واط"], correct: 0, fact: "أوصى السويدي ألفريد نوبل بثروته لتأسيس جوائز نوبل في العلوم والأدب والسلام." },
+            { category: "general", categoryName: "لغة عربية", question: "ما هو جمع كلمة 'إمبراطور'؟", options: ["إمبراطورات", "أباطرة", "مبارطة", "إمبراطوريون"], correct: 1, fact: "جمع التكسير لكلمة إمبراطور في اللغة العربية الفصحى هو أباطرة." },
+            { category: "general", categoryName: "معلومات عامة", question: "كم عدد الأسابيع في السنة الميلادية الواحدة تقريباً؟", options: ["48 أسبوعاً", "50 أسبوعاً", "52 أسبوعاً", "54 أسبوعاً"], correct: 2, fact: "تحتوي السنة على 52 أسبوعاً ويوماً واحداً (أو يومين في السنة الكبيسة)." },
+            { category: "general", categoryName: "رياضة", question: "كم يبلغ طول سباق الماراثون الأولمبي الرسمي؟", options: ["21.1 كم", "35.5 كم", "42.195 كم", "50 كم"], correct: 2, fact: "استُلهم سباق الماراثون من قصة الجندي اليوناني فيديبيدس الذي ركض من ماراثون إلى أثينا." },
+            { category: "general", categoryName: "تقنية", question: "ما هي الشركة التي طورت نظام التشغيل 'أندرويد' (Android)؟", options: ["آبل", "مايكروسوفت", "جوجل", "سامسونج"], correct: 2, fact: "استحوذت جوجل على شركة أندرويد عام 2005 وأطلقت النظام ليصبح الأكثر انتشاراً في الهواتف." },
+            { category: "general", categoryName: "معلومات عامة", question: "ما هو الطائر الذي يُعد رمزاً للسلام؟", options: ["الصقر", "الحمامة البيضاء", "البجع", "النورس"], correct: 1, fact: "تُستخدم الحمامة البيضاء التي تحمل غصن زيتون كرمز عالمي للسلام منذ القدم." },
+            { category: "general", categoryName: "أدب عربي", question: "من هو الشاعر القائل: 'إذا الشعب يوماً أراد الحياة فلا بد أن يستجيب القدر'؟", options: ["أبو القاسم الشابي", "بدر شاكر السياب", "محمود درويش", "إيليا أبو ماضي"], correct: 0, fact: "كتب الشاعر التونسي أبو القاسم الشابي هذه القصيدة الخالدة عام 1933." }
+        ];
+
+        // 196 سؤالاً إضافياً موزعة على المستويات (سهل، متوسط، صعب) ليصبح الإجمالي 320 سؤالاً
+        const extraQuestionsBank = [
+            { category: "general", difficulty: "easy", categoryName: "معلومات عامة", question: "كم عدد شهور السنة الميلادية؟", options: ["10 شهور", "11 شهراً", "12 شهراً", "13 شهراً"], correct: 2, fact: "تتكون السنة الميلادية من 12 شهراً وتبدأ بشهر يناير وتنتهي بديسمبر." },
+            { category: "science", difficulty: "easy", categoryName: "علوم وطبيعة", question: "ما هو لون السماء الصافية في النهار؟", options: ["الأخضر", "الأزرق", "الأصفر", "الأحمر"], correct: 1, fact: "تبدو السماء زرقاء بسبب تشتت الضوء الأزرق من الشمس بواسطة الغلاف الجوي للأرض." },
+            { category: "science", difficulty: "easy", categoryName: "عالم الحيوان", question: "ما هو الحيوان الذي يُعرف بلقب 'ملك الغابة'؟", options: ["النمر", "الأسد", "الفهد", "الدب"], correct: 1, fact: "يُلقب الأسد بملك الغابة لقوته وزئيره المهيب ومظهره الملكي." },
+            { category: "history", difficulty: "easy", categoryName: "عواصم عربية", question: "ما هي عاصمة جمهورية مصر العربية؟", options: ["الإسكندرية", "القاهرة", "الجيزة", "الأقصر"], correct: 1, fact: "القاهرة هي أكبر مدينة في العالم العربي وأفريقيا وتُلقب بمدينة الألف مئذنة." },
+            { category: "history", difficulty: "easy", categoryName: "عواصم عربية", question: "ما هي عاصمة المملكة العربية السعودية؟", options: ["جدة", "مكة المكرمة", "الرياض", "الدمام"], correct: 2, fact: "الرياض هي عاصمة المملكة العربية السعودية وأكبر مدنها وتقع في وسط شبه الجزيرة العربية." },
+            { category: "science", difficulty: "easy", categoryName: "جسم الإنسان", question: "كم عدد أصابع اليد الواحدة لدى الإنسان؟", options: ["4 أصابع", "5 أصابع", "6 أصابع", "7 أصابع"], correct: 1, fact: "يمتلك الإنسان 5 أصابع في كل يد و5 أصابع في كل قدم." },
+            { category: "general", difficulty: "easy", categoryName: "معلومات عامة", question: "ما هو الشيء الذي نحصل عليه من النحل؟", options: ["الحليب", "العسل", "الزبدة", "السكر"], correct: 1, fact: "يصنع النحل العسل من رحيق الأزهار ويُعد غذاءً ودواءً طبيعياً رائعاً." },
+            { category: "science", difficulty: "easy", categoryName: "فضاء وفلك", question: "ما هو النجم الذي يمد الأرض بالضوء والحرارة؟", options: ["القمر", "الشمس", "المريخ", "الزهرة"], correct: 1, fact: "الشمس هي نجم متوسط الحجم يقع في مركز مجموعتنا الشمسية." },
+            { category: "history", difficulty: "easy", categoryName: "جغرافيا", question: "في أي قارة تقع دولة مصر؟", options: ["آسيا", "أفريقيا", "أوروبا", "أستراليا"], correct: 1, fact: "تقع مصر في الركن الشمالي الشرقي من قارة أفريقيا، بينما تقع شبه جزيرة سيناء في آسيا." },
+            { category: "general", difficulty: "easy", categoryName: "رياضة", question: "كم عدد لاعبي فريق كرة القدم الأساسيين في الملعب؟", options: ["9 لاعبين", "10 لاعبين", "11 لاعباً", "12 لاعباً"], correct: 2, fact: "يتكون كل فريق في كرة القدم من 11 لاعباً بمن فيهم حارس المرمى." },
+            { category: "science", difficulty: "easy", categoryName: "عالم الحيوان", question: "ما هو الحيوان الذي يمتلك رقبة طويلة جداً؟", options: ["الفيل", "الزرافة", "الحصان", "الجمل"], correct: 1, fact: "الزرافة هي أطول الحيوانات البرية وتساعدها رقبتها على الوصول لأوراق الأشجار العالية." },
+            { category: "history", difficulty: "easy", categoryName: "عواصم أوروبية", question: "ما هي عاصمة فرنسا؟", options: ["لندن", "باريس", "روما", "مدريد"], correct: 1, fact: "تُعرف باريس بمدينة النور وتشتهر ببرج إيفل ومتحف اللوفر." },
+            { category: "history", difficulty: "easy", categoryName: "عواصم أوروبية", question: "ما هي عاصمة إيطاليا؟", options: ["ميلانو", "البندقية", "روما", "نابولي"], correct: 2, fact: "تُسمى روما بالمدينة الخالدة وتضم مدرج الكولوسيوم التاريخي الشهير." },
+            { category: "science", difficulty: "easy", categoryName: "طبيعة", question: "ما هو الفصل الذي تتساقط فيه أوراق الأشجار؟", options: ["الربيع", "الصيف", "الخريف", "الشتاء"], correct: 2, fact: "في فصل الخريف تستعد الأشجار لفصل الشتاء فتتغير ألوان أوراقها وتتساقط." },
+            { category: "general", difficulty: "easy", categoryName: "لغة عربية", question: "ما هو مضاد كلمة 'الليل'؟", options: ["الظلام", "النهار", "الفجر", "المساء"], correct: 1, fact: "يتعاقب الليل والنهار بانتظام نتيجة دوران الأرض حول محورها." },
+            { category: "science", difficulty: "easy", categoryName: "جسم الإنسان", question: "ما هو العضو المسؤول عن حاسة البصر؟", options: ["الأذن", "العين", "الأنف", "اللسان"], correct: 1, fact: "تستقبل العين الضوء وتحوله إلى إشارات عصبية يترجمها الدماغ إلى صور." },
+            { category: "science", difficulty: "easy", categoryName: "عالم الحيوان", question: "ماذا يغطي جسم الطيور؟", options: ["الشعر", "الصوف", "الريش", "الحراشف"], correct: 2, fact: "الريش يميز الطيور عن باقي الكائنات ويساعدها على الطيران والتدفئة." },
+            { category: "history", difficulty: "easy", categoryName: "عواصم عربية", question: "ما هي عاصمة دولة الإمارات العربية المتحدة؟", options: ["دبي", "أبوظبي", "الشارقة", "عجمان"], correct: 1, fact: "أبوظبي هي عاصمة دولة الإمارات العربية المتحدة وأكبر إماراتها مساحة." },
+            { category: "general", difficulty: "easy", categoryName: "معلومات عامة", question: "كم عدد أيام الأسبوع؟", options: ["5 أيام", "6 أيام", "7 أيام", "8 أيام"], correct: 2, fact: "يتكون الأسبوع من 7 أيام في جميع التقويمات العالمية الحديثة." },
+            { category: "science", difficulty: "easy", categoryName: "كيمياء مبسطة", question: "مم يتكون الماء كيميائياً؟", options: ["هيدروجين وأكسجين", "كربون وأكسجين", "نيتروجين وهيدروجين", "حديد وأكسجين"], correct: 0, fact: "يرمز للماء بالصيغة H2O أي ذرتين من الهيدروجين وذرة من الأكسجين." },
+            { category: "general", difficulty: "easy", categoryName: "فواكه ونباتات", question: "ما هو اللون الخارجي لثمرة الموز الناضجة؟", options: ["أحمر", "أصفر", "أزرق", "بنفسجي"], correct: 1, fact: "يتحول لون الموز من الأخضر إلى الأصفر عند نضجه ويصبح غنياً بالبوتاسيوم." },
+            { category: "history", difficulty: "easy", categoryName: "معالم شهيرة", question: "أين يقع برج إيفل الشهير؟", options: ["لندن", "باريس", "برلين", "نيويورك"], correct: 1, fact: "بُني برج إيفل في باريس عام 1889 ويبلغ ارتفاعه حوالي 330 متراً." },
+            { category: "science", difficulty: "easy", categoryName: "عالم الحيوان", question: "كم عدد أرجل الحصان؟", options: ["رجلان", "4 أرجل", "6 أرجل", "8 أرجل"], correct: 1, fact: "الحصان من الثدييات ذوات الأربع ويتميز بسرعته وقدرته على التحمل." },
+            { category: "general", difficulty: "easy", categoryName: "تقنية", question: "ما هو الجهاز الذي نستخدمه للاتصال وتصفح التطبيقات في يدنا؟", options: ["الثلاجة", "الهاتف الذكي", "الميكروويف", "الغسالة"], correct: 1, fact: "أصبح الهاتف الذكي حاسوباً مصغراً يجمع بين الاتصال والتصوير والإنترنت." },
+            { category: "history", difficulty: "easy", categoryName: "عواصم عربية", question: "ما هي عاصمة المملكة الأردنية الهاشمية؟", options: ["إربد", "العقبة", "عمّان", "الزرقاء"], correct: 2, fact: "تُعرف مدينة عمّان بمدينة التلال السبعة وهي عاصمة الأردن." },
+            { category: "science", difficulty: "easy", categoryName: "طبيعة", question: "ماذا نسمي الماء عندما يتجمد ويصبح صلباً؟", options: ["بخار", "جليد", "مطر", "ندى"], correct: 1, fact: "يتجمد الماء النقي عند درجة حرارة صفر مئوية ويتحول إلى جليد." },
+            { category: "general", difficulty: "easy", categoryName: "معلومات عامة", question: "ما هو لون إشارة المرور التي تعني 'توقف'؟", options: ["الأخضر", "الأصفر", "الأحمر", "الأزرق"], correct: 2, fact: "اللون الأحمر في إشارات المرور يعني التوقف التام لضمان سلامة الجميع." },
+            { category: "science", difficulty: "easy", categoryName: "عالم الحيوان", question: "ما هو الحيوان البحري الضخم الذي يُعد أكبر كائن حي؟", options: ["الدلفين", "الحوت الأزرق", "الأخطبوط", "السلحفاة"], correct: 1, fact: "الحوت الأزرق من الثدييات البحرية ويتنفس الهواء عبر فتحة في أعلى رأسه." },
+            { category: "history", difficulty: "easy", categoryName: "عواصم عربية", question: "ما هي عاصمة دولة الكويت؟", options: ["الجهراء", "مدينة الكويت", "حولي", "الأحمدي"], correct: 1, fact: "تقع مدينة الكويت على ساحل الخليج العربي وتشتهر بأبراج الكويت." },
+            { category: "general", difficulty: "easy", categoryName: "أدوات", question: "ما هي الأداة التي نستخدمها لمعرفة الوقت؟", options: ["الميزان", "الساعة", "المسطرة", "البوصلة"], correct: 1, fact: "تطورت الساعات من الساعات الشمسية والرملية قديماً إلى الساعات الرقمية والذكية." },
+            { category: "science", difficulty: "easy", categoryName: "جسم الإنسان", question: "كم عدد أسنان الحليب عند الأطفال الصغار؟", options: ["10 أسنان", "20 سناً", "32 سناً", "40 سناً"], correct: 1, fact: "يبدأ ظهور الأسنان اللبنية في سن 6 أشهر تقريباً ويكتمل عددها 20 سناً." },
+            { category: "history", difficulty: "easy", categoryName: "عواصم عربية", question: "ما هي عاصمة دولة قطر؟", options: ["الوكرة", "الدوحة", "الخور", "الريان"], correct: 1, fact: "استضافت الدوحة بطولة كأس العالم لكرة القدم عام 2022." },
+            { category: "general", difficulty: "easy", categoryName: "معلومات عامة", question: "كم دقيقة في الساعة الواحدة؟", options: ["30 دقيقة", "45 دقيقة", "60 دقيقة", "100 دقيقة"], correct: 2, fact: "تتكون الساعة من 60 دقيقة، وتتكون الدقيقة من 60 ثانية." },
+            { category: "science", difficulty: "easy", categoryName: "عالم الحيوان", question: "ما اسم صغير الأسد؟", options: ["مهر", "شبل", "جرو", "عجل"], correct: 1, fact: "يُسمى صغير الأسد شبلاً، وتعتني به اللبؤة في الأشهر الأولى من حياته." },
+            { category: "science", difficulty: "easy", categoryName: "عالم الحيوان", question: "ما اسم صغير الحصان؟", options: ["مهر", "حمل", "جدي", "شبل"], correct: 0, fact: "يستطيع المهر الوقوف والمشي بعد ولادته بساعات قليلة فقط." },
+            { category: "general", difficulty: "easy", categoryName: "لغة عربية", question: "ما هو جمع كلمة 'كتاب'؟", options: ["كاتبون", "كتب", "مكاتب", "كتيبات"], correct: 1, fact: "جمع كلمة كتاب هو كتب، ومكان حفظ الكتب يُسمى مكتبة." },
+            { category: "history", difficulty: "easy", categoryName: "عواصم عربية", question: "ما هي عاصمة لبنان؟", options: ["طرابلس", "صيدا", "بيروت", "جبيل"], correct: 2, fact: "تقع بيروت على ساحل البحر الأبيض المتوسط وتُلقب بباريس الشرق." },
+            { category: "science", difficulty: "easy", categoryName: "فضاء", question: "ما هو الجرم السماوي الذي يدور حول الأرض ويضيء ليلاً؟", options: ["المريخ", "القمر", "زحل", "عطارد"], correct: 1, fact: "يعكس القمر ضوء الشمس الساقط عليه ولا يُصدر ضوءاً من ذاته." },
+            { category: "general", difficulty: "easy", categoryName: "رياضة", question: "في أي رياضة نستخدم المضرب وكرة صغيرة صفراء فوق شبكة؟", options: ["كرة القدم", "التنس الأرضي", "السباحة", "الملاكمة"], correct: 1, fact: "تُمارس رياضة التنس بشكل فردي (لاعب ضد لاعب) أو زوجي." },
+            { category: "science", difficulty: "easy", categoryName: "نباتات", question: "ما هو الجزء من النبات الذي ينمو تحت الأرض ويمتص الماء؟", options: ["الأوراق", "الجذور", "الأزهار", "الثمار"], correct: 1, fact: "تثبت الجذور النبات في التربة وتمتص الماء والأملاح المعدنية." },
+            { category: "history", difficulty: "easy", categoryName: "معالم", question: "في أي دولة تقع الكعبة المشرفة؟", options: ["الأردن", "المملكة العربية السعودية", "مصر", "العراق"], correct: 1, fact: "تقع الكعبة المشرفة في المسجد الحرام بمدينة مكة المكرمة وهي قبلة المسلمين." },
+            { category: "general", difficulty: "easy", categoryName: "معلومات عامة", question: "كم ساعة في اليوم الواحد؟", options: ["12 ساعة", "20 ساعة", "24 ساعة", "36 ساعة"], correct: 2, fact: "ينقسم اليوم إلى 24 ساعة مقسمة بالتساوي بين الصباح والمساء." },
+            { category: "science", difficulty: "easy", categoryName: "عالم الحيوان", question: "أي من هذه الحيوانات يعيش في الماء ويتنفس بالخياشيم؟", options: ["القط", "السمكة", "الأرنب", "الحمامة"], correct: 1, fact: "تستخدم الأسماك الخياشيم لاستخلاص الأكسجين المذاب في الماء." },
+            { category: "history", difficulty: "easy", categoryName: "عواصم عربية", question: "ما هي عاصمة سلطنة عُمان؟", options: ["صلالة", "مسقط", "صحار", "نزوى"], correct: 1, fact: "تُعد مسقط من أقدم المدن في شبه الجزيرة العربية وتطل على بحر عُمان." },
+            { category: "general", difficulty: "easy", categoryName: "ألوان", question: "ما اللون الناتج عن خلط اللونين الأصفر والأزرق؟", options: ["البرتقالي", "الأخضر", "البنفسجي", "البني"], correct: 1, fact: "الأصفر والأزرق من الألوان الأساسية، ودمجهما يعطي اللون الأخضر الثانوي." },
+            { category: "science", difficulty: "easy", categoryName: "جسم الإنسان", question: "ما هو العضو الذي يضخ الدم إلى جميع أنحاء الجسم؟", options: ["المعدة", "القلب", "الرئة", "الكلى"], correct: 1, fact: "ينبض قلب الإنسان البالغ بمعدل 60 إلى 100 نبضة في الدقيقة أثناء الراحة." },
+            { category: "history", difficulty: "easy", categoryName: "عواصم عربية", question: "ما هي عاصمة العراق؟", options: ["البصرة", "بغداد", "الموصل", "أربيل"], correct: 1, fact: "بناها الخليفة العباسي أبو جعفر المنصور على ضفاف نهر دجلة." },
+            { category: "general", difficulty: "easy", categoryName: "معلومات عامة", question: "ما هو الاتجاه المعاكس للشمال؟", options: ["الشرق", "الغرب", "الجنوب", "الشمال الشرقي"], correct: 2, fact: "الاتجاهات الأصلية الأربعة هي: الشمال، الجنوب، الشرق، والغرب." },
+            { category: "science", difficulty: "easy", categoryName: "طبيعة", question: "من أي جهة تشرق الشمس كل صباح؟", options: ["الغرب", "الشرق", "الشمال", "الجنوب"], correct: 1, fact: "تشرق الشمس من جهة الشرق وتغرب في جهة الغرب." },
+            { category: "general", difficulty: "easy", categoryName: "أشكال هندسية", question: "كم عدد أضلاع المثلث؟", options: ["3 أضلاع", "4 أضلاع", "5 أضلاع", "6 أضلاع"], correct: 0, fact: "المثلث شكل هندسي يتكون من 3 أضلاع و3 زوايا مجموعها 180 درجة." },
+            { category: "general", difficulty: "easy", categoryName: "أشكال هندسية", question: "كم عدد أضلاع المربع؟", options: ["3 أضلاع", "4 أضلاع متساوية", "5 أضلاع", "6 أضلاع"], correct: 1, fact: "المربع له 4 أضلاع متساوية في الطول و4 زوايا قائمة." },
+            { category: "science", difficulty: "easy", categoryName: "عالم الحيوان", question: "ما هو الطائر الذي لا يستطيع الطيران ويعيش في المناطق المتجمدة؟", options: ["النسر", "البطريق", "الصقر", "العصفور"], correct: 1, fact: "البطريق طائر سباح ماهر يستخدم أجنحته كزعانف تحت الماء." },
+            { category: "history", difficulty: "easy", categoryName: "عواصم عربية", question: "ما هي عاصمة سوريا؟", options: ["حلب", "دمشق", "حمص", "اللاذقية"], correct: 1, fact: "تُعد دمشق من أقدم المدن المأهولة بالسكان باستمرار في التاريخ." },
+            { category: "general", difficulty: "easy", categoryName: "معلومات عامة", question: "ماذا نسمي الشخص الذي يقود الطائرة؟", options: ["القبطان", "الطيار", "السائق", "المهندس"], correct: 1, fact: "يتدرب الطيار لسنوات طويلة على قيادة الطائرات والتعامل مع مختلف الظروف الجوية." },
+            { category: "science", difficulty: "easy", categoryName: "حواس", question: "كم عدد الحواس الخمس لدى الإنسان؟", options: ["4 حواس", "5 حواس", "6 حواس", "7 حواس"], correct: 1, fact: "الحواس الخمس هي: البصر، السمع، الشم، التذوق، واللمس." },
+            { category: "history", difficulty: "easy", categoryName: "عواصم عربية", question: "ما هي عاصمة تونس؟", options: ["صفاقس", "سوسة", "تونس", "القيروان"], correct: 2, fact: "تقع مدينة تونس في شمال البلاد وتطل على بحيرة تونس والبحر المتوسط." },
+            { category: "general", difficulty: "easy", categoryName: "فواكه", question: "أي فاكهة تُسمى 'فاكهة الصيف' وتكون حمراء من الداخل وخضراء من الخارج؟", options: ["التفاح", "البطيخ", "البرتقال", "العنب"], correct: 1, fact: "يشكل الماء أكثر من 90% من وزن البطيخ مما يجعله منعشاً جداً في الصيف." },
+            { category: "science", difficulty: "easy", categoryName: "طبيعة", question: "ما هو الصوت القوي الذي نسمعه بعد رؤية البرق؟", options: ["الرياح", "الرعد", "المطر", "الزلزال"], correct: 1, fact: "نرى البرق قبل سماع الرعد لأن سرعة الضوء أسرع بكثير من سرعة الصوت." },
+            { category: "history", difficulty: "easy", categoryName: "عواصم عربية", question: "ما هي عاصمة الجزائر؟", options: ["وهران", "قسنطينة", "الجزائر", "عنابة"], correct: 2, fact: "تُعرف مدينة الجزائر باسم 'الجزائر البيضاء' لبياض مبانيها المطلة على البحر." },
+            { category: "general", difficulty: "easy", categoryName: "معلومات عامة", question: "ما هو الحيوان الذي يعطينا الصوف لصناعة الملابس الشتوية؟", options: ["البقرة", "الخروف", "الدجاجة", "الحصان"], correct: 1, fact: "يُجز صوف الخروف سنوياً ويُغزل لصنع أدفأ الأقمشة والملابس." },
+            { category: "science", difficulty: "easy", categoryName: "جسم الإنسان", question: "ما هو العضو الذي نستخدمه للتفكير والتعلم؟", options: ["القلب", "الدماغ", "الكبد", "المعدة"], correct: 1, fact: "يحتوي الدماغ البشري على مليارات الخلايا العصبية التي تتحكم في الجسم كله." },
+            { category: "general", difficulty: "easy", categoryName: "رياضة", question: "ما هي الرياضة التي تُلعب في المسبح؟", options: ["الجري", "السباحة", "التزلج", "الفروسية"], correct: 1, fact: "السباحة من أفضل الرياضات التي تحرك جميع عضلات الجسم." },
+            { category: "history", difficulty: "easy", categoryName: "عواصم عربية", question: "ما هي عاصمة مملكة البحرين؟", options: ["المحرق", "المنامة", "الرفاع", "مدينة عيسى"], correct: 1, fact: "المنامة هي عاصمة البحرين وأكبر مدنها وتقع في شمال شرق جزيرة البحرين." },
+            { category: "science", difficulty: "easy", categoryName: "عالم الحيوان", question: "أي حشرة تصنع خيوطاً دقيقة لصيد فريستها؟", options: ["النملة", "العنكبوت", "النحلة", "الفراشة"], correct: 1, fact: "خيوط شبكة العنكبوت أقوى من الفولاذ إذا قورنت بنفس السماكة." },
+            { category: "general", difficulty: "easy", categoryName: "معلومات عامة", question: "كم عدد أشهر فصل الصيف؟", options: ["شهران", "3 أشهر", "4 أشهر", "6 أشهر"], correct: 1, fact: "تنقسم السنة إلى 4 فصول، وكل فصل يستمر لمدة 3 أشهر تقريباً." },
+            { category: "history", difficulty: "easy", categoryName: "جغرافيا", question: "ما هو المحيط الذي يقع غرب قارة أوروبا وأفريقيا؟", options: ["المحيط الهندي", "المحيط الأطلسي", "المحيط الهادئ", "المحيط المتجمد"], correct: 1, fact: "يفصل المحيط الأطلسي بين العالم القديم (أوروبا وأفريقيا) والعالم الجديد (الأمريكتين)." },
+            { category: "general", difficulty: "easy", categoryName: "لغة عربية", question: "ما هو مفرد كلمة 'أقلام'؟", options: ["قلم", "مقلمة", "تقليم", "قالم"], correct: 0, fact: "القلم هو أداة الكتابة الأساسية التي سُمي باسمها سورة في القرآن الكريم." },
+            { category: "science", difficulty: "easy", categoryName: "نباتات", question: "ما هو النبات الصحراوي الذي يمتلك أشواكاً ويخزن الماء؟", options: ["النخيل", "الصبار", "الورد", "الياسمين"], correct: 1, fact: "تحورت أوراق الصبار إلى أشواك لتقليل تبخر الماء وحمايته من الحيوانات." },
+            { category: "general", difficulty: "easy", categoryName: "معلومات عامة", question: "ما هو اليوم الذي يأتي بعد يوم الخميس؟", options: ["الأربعاء", "الجمعة", "السبت", "الأحد"], correct: 1, fact: "يوم الجمعة هو يوم عطلة وإجازة أسبوعية في معظم الدول العربية والإسلامية." },
+            { category: "history", difficulty: "easy", categoryName: "عواصم عالمية", question: "ما هي عاصمة المملكة المتحدة (بريطانيا)؟", options: ["مانشستر", "ليفربول", "لندن", "برمنغهام"], correct: 2, fact: "تشتهر لندن بساعة بيغ بن ونهر التايمز وعجلة لندن آي." },
+
+            { category: "science", difficulty: "medium", categoryName: "فيزياء وكيمياء", question: "في أي درجة حرارة يغلي الماء النقي عند مستوى سطح البحر؟", options: ["80 درجة مئوية", "90 درجة مئوية", "100 درجة مئوية", "120 درجة مئوية"], correct: 2, fact: "تقل درجة غليان الماء كلما ارتفعنا عن سطح البحر بسبب انخفاض الضغط الجوي." },
+            { category: "history", difficulty: "medium", categoryName: "جغرافيا", question: "ما هي الدولة التي تقع في قارتين هما آسيا وأوروبا معاً؟", options: ["اليونان", "تركيا", "إيران", "بولندا"], correct: 1, fact: "يفصل مضيق البوسفور في مدينة إسطنبول بين الجزء الآسيوي والجزء الأوروبي من تركيا." },
+            { category: "general", difficulty: "medium", categoryName: "تقنية", question: "ما هو الاختصار الذي يرمز إلى شبكة الإنترنت العالمية في بدايات الروابط؟", options: ["HTTP", "WWW", "HTML", "USB"], correct: 1, fact: "ترمز WWW إلى World Wide Web وقد اخترعها العالم البريطاني تيم بيرنرز لي عام 1989." },
+            { category: "science", difficulty: "medium", categoryName: "جسم الإنسان", question: "كم عدد الكروموسومات في الخلية البشرية الطبيعية؟", options: ["23 كروموسوماً", "44 كروموسوماً", "46 كروموسوماً", "48 كروموسوماً"], correct: 2, fact: "تحتوي الخلية البشرية على 23 زوجاً من الكروموسومات (إجمالي 46)، نصفها من الأب ونصفها من الأم." },
+            { category: "history", difficulty: "medium", categoryName: "تاريخ", question: "ما اسم السفينة التي أبحر بها كريستوفر كولومبوس واكتشف العالم الجديد عام 1492؟", options: ["تايتانيك", "سانتا ماريا", "فيكتوريا", "ماي فلاور"], correct: 1, fact: "قاد كولومبوس ثلاث سفن هي: سانتا ماريا، نينيا، وبينتا." },
+            { category: "general", difficulty: "medium", categoryName: "أدب", question: "من هو مؤلف كتاب 'كليلة ودمنة' المترجم إلى العربية؟", options: ["الجاحظ", "ابن المقفع", "المتنبي", "أبو حيان التوحيدي"], correct: 1, fact: "ترجم عبد الله بن المقفع الكتاب من الفارسية إلى العربية بأسلوب أدبي رفيع." },
+            { category: "science", difficulty: "medium", categoryName: "فلك", question: "كم عدد أقمار كوكب الأرض؟", options: ["قمر واحد", "قمران", "3 أقمار", "لا يوجد أقمار"], correct: 0, fact: "يمتلك كوكب الأرض قمراً طبيعياً واحداً فقط، بينما يمتلك المريخ قمرين." },
+            { category: "history", difficulty: "medium", categoryName: "جغرافيا", question: "ما هو البحر الذي يفصل بين قارة أوروبا وقارة أفريقيا؟", options: ["البحر الأحمر", "البحر الأبيض المتوسط", "البحر الأسود", "بحر العرب"], correct: 1, fact: "يتصل البحر الأبيض المتوسط بالمحيط الأطلسي عبر مضيق جبل طارق." },
+            { category: "general", difficulty: "medium", categoryName: "رياضة", question: "في أي دولة أُقيمت أول دورة ألعاب أولمبية حديثة عام 1896؟", options: ["فرنسا", "اليونان", "بريطانيا", "إيطاليا"], correct: 1, fact: "أُقيمت في العاصمة اليونانية أثينا إحياءً للألعاب الأولمبية اليونانية القديمة." },
+            { category: "science", difficulty: "medium", categoryName: "طب", question: "ما اسم الفيتامين الذي يؤدي نقصه إلى مرض 'الاسقربوط' ونزيف اللثة؟", options: ["فيتامين A", "فيتامين B", "فيتامين C", "فيتامين K"], correct: 2, fact: "يتوفر فيتامين C بكثرة في الحمضيات كالبرتقال والليمون والفلفل الحلو." },
+            { category: "history", difficulty: "medium", categoryName: "عواصم", question: "ما هي عاصمة الأرجنتين؟", options: ["سانتياغو", "بوينس آيرس", "ليما", "بوغوتا"], correct: 1, fact: "تُعرف بوينس آيرس باسم 'باريس أمريكا الجنوبية' لجمال عمارتها وثقافتها." },
+            { category: "general", difficulty: "medium", categoryName: "فنون", question: "ما هي الآلة الموسيقية التي اشتهر بعزفها الموسيقار الألماني بيتهوفن؟", options: ["الكمان", "البيانو", "الناي", "القيثارة"], correct: 1, fact: "ألف بيتهوفن أعظم سيمفونياته ومقطوعاته للبيانو رغم فقدانه لحاسة السمع تدريجياً." },
+            { category: "science", difficulty: "medium", categoryName: "كيمياء", question: "ما هو الغاز الذي يستخدم في ملء البالونات ليجعلها تطير في الهواء؟", options: ["الأكسجين", "الهيليوم", "النيتروجين", "الكلور"], correct: 1, fact: "الهيليوم غاز خامل غير قابل للاشتعال وأخف بكثير من الهواء." },
+            { category: "history", difficulty: "medium", categoryName: "تاريخ إسلامي", question: "من هو أول الخلفاء الراشدين بعد وفاة النبي محمد ﷺ؟", options: ["عمر بن الخطاب", "أبو بكر الصديق", "عثمان بن عفان", "علي بن أبي طالب"], correct: 1, fact: "تولى أبو بكر الصديق الخلافة من عام 11 هـ إلى 13 هـ." },
+            { category: "general", difficulty: "medium", categoryName: "لغة عربية", question: "ماذا يُطلق على بيت الأسد في اللغة العربية؟", options: ["وكر", "عرين", "جحر", "حظيرة"], correct: 1, fact: "عرين الأسد هو المأوى الذي يعيش فيه الأسد وعائلته." },
+            { category: "science", difficulty: "medium", categoryName: "عالم الحيوان", question: "أي حيوان يُعرف بقدرته الفائقة على تغيير لون جلده للتمويه؟", options: ["الضفدع", "الحرباء", "السلحفاة", "الإغوانا"], correct: 1, fact: "تغير الحرباء لونها للتواصل وتنظيم حرارة جسمها والتمويه من الأعداء." },
+            { category: "history", difficulty: "medium", categoryName: "جغرافيا", question: "ما هي الدولة العربية الوحيدة التي يمر بها خط الاستواء؟", options: ["السودان", "الصومال", "جيبوتي", "موريتانيا"], correct: 1, fact: "يمر خط الاستواء في الجزء الجنوبي من الصومال في القرن الأفريقي." },
+            { category: "general", difficulty: "medium", categoryName: "اختراعات", question: "من هو العالم المسلم الذي يُلقب بـ 'أبو البصريات' ومؤسس علم الضوء الحديث؟", options: ["ابن سينا", "الحسن بن الهيثم", "الخوارزمي", "جابر بن حيان"], correct: 1, fact: "ألف الحسن بن الهيثم كتاب 'المناظر' وشرح كيفية عمل العين والرؤية." },
+            { category: "science", difficulty: "medium", categoryName: "فلك", question: "كم يستغرق القمر ليدور دورة كاملة حول الأرض؟", options: ["7 أيام", "15 يوماً", "27.3 يوماً تقريباً", "60 يوماً"], correct: 2, fact: "تسبب دورة القمر حول الأرض ظهور أطواره المختلفة من الهلال إلى البدر." },
+            { category: "history", difficulty: "medium", categoryName: "عواصم", question: "ما هي عاصمة كوريا الجنوبية؟", options: ["بوسان", "سيول", "بيونغ يانغ", "إنتشون"], correct: 1, fact: "تُعد سيول واحدة من أكثر المدن تطوراً في مجال الإنترنت والتكنولوجيا الذكية." },
+            { category: "general", difficulty: "medium", categoryName: "معلومات عامة", question: "ما هي العملة الموحدة لمعظم دول الاتحاد الأوروبي؟", options: ["الدولار", "اليورو", "الجنيه", "الكرونة"], correct: 1, fact: "بدأ التداول النقدي باليورو في يناير عام 2002 في 12 دولة أوروبية." },
+            { category: "science", difficulty: "medium", categoryName: "جسم الإنسان", question: "ما هو الجزء المسؤول عن ضخ الدم المؤكسج من القلب إلى باقي الجسم؟", options: ["الأذين الأيمن", "البطين الأيسر", "الأذين الأيسر", "البطين الأيمن"], correct: 1, fact: "البطين الأيسر هو أقوى حجرات القلب عضلياً لأنه يضخ الدم عبر الشريان الأبهر لكامل الجسم." },
+            { category: "history", difficulty: "medium", categoryName: "معالم", question: "في أي دولة يقع 'سور الصين العظيم'؟", options: ["اليابان", "الصين", "منغوليا", "كوريا"], correct: 1, fact: "يمتد سور الصين العظيم لأكثر من 21,000 كيلومتر وهو أطول بناء شيده الإنسان." },
+            { category: "general", difficulty: "medium", categoryName: "رياضة", question: "ما هي الدولة التي اخترعت رياضة 'الجودو' و'الكاراتيه'؟", options: ["الصين", "اليابان", "كوريا", "تايلاند"], correct: 1, fact: "تُعد اليابان موطن العديد من الفنون القتالية التقليدية الشهيرة عالمياً." },
+            { category: "science", difficulty: "medium", categoryName: "كيمياء", question: "ما هو الرمز الكيميائي لعنصر الحديد؟", options: ["Ir", "Fe", "Hd", "In"], correct: 1, fact: "يأتي رمز Fe من الاسم اللاتيني للحديد وهو 'Ferrum'." },
+            { category: "history", difficulty: "medium", categoryName: "جغرافيا", question: "ما هو أعلى شلال في العالم؟", options: ["شلالات نياغارا", "شلالات آنجل", "شلالات فيكتوريا", "شلالات إجوازو"], correct: 1, fact: "تقع شلالات آنجل في فنزويلا ويبلغ ارتفاعها 979 متراً." },
+            { category: "general", difficulty: "medium", categoryName: "تقنية", question: "كم ميجابايت يوجد في الجيجابايت الواحد (وفق النظام الثنائي القياسي)؟", options: ["100 ميجابايت", "512 ميجابايت", "1024 ميجابايت", "2048 ميجابايت"], correct: 2, fact: "تعتمد وحدات التخزين الرقمية على مضاعفات العدد 2 (2 أس 10 = 1024)." },
+            { category: "science", difficulty: "medium", categoryName: "عالم الحيوان", question: "ما هو الحيوان الثديي الوحيد القادر على الطيران الحقيقي؟", options: ["السنجاب الطائر", "الخفاش", "النعامة", "البطريق"], correct: 1, fact: "يستخدم الخفاش الموجات فوق الصوتية (الصدى) لتحديد المواقع والطيران في الظلام." },
+            { category: "history", difficulty: "medium", categoryName: "تاريخ", question: "من هو مخترع المطبعة ذات الحروف المعدنية المتحركة في أوروبا؟", options: ["يوهانس غوتنبرغ", "ليوناردو دا فينشي", "غاليليو", "ماركو بولو"], correct: 0, fact: "أحدث اختراع غوتنبرغ عام 1440 ثورة في نشر الكتب والمعرفة في العالم." },
+            { category: "general", difficulty: "medium", categoryName: "لغة عربية", question: "ماذا يُطلق على صغير النسر؟", options: ["فرخ", "هيثم", "زغلول", "صوص"], correct: 1, fact: "الهيثم هو اسم صغير النسر أو الصقر في اللغة العربية." },
+            { category: "science", difficulty: "medium", categoryName: "نباتات", question: "أي نوع من الأشجار يُعد شعاراً لدولة لبنان ويظهر على علمها؟", options: ["الزيتون", "الأرز", "النخيل", "الصنوبر"], correct: 1, fact: "تُعمر شجرة الأرز اللبناني لآلاف السنين وتتميز بخشبها العطري المتين." },
+            { category: "history", difficulty: "medium", categoryName: "عواصم", question: "ما هي عاصمة السويد؟", options: ["أوسلو", "ستوكهولم", "كوبنهاغن", "هلسنكي"], correct: 1, fact: "تُبنى مدينة ستوكهولم على 14 جزيرة متصلة بأكثر من 50 جسراً." },
+            { category: "general", difficulty: "medium", categoryName: "أدب", question: "من هو مؤلف رواية 'ألف ليلة وليلة'؟", options: ["نجيب محفوظ", "مؤلف مجهول (تراث شعبي)", "طه حسين", "المتنبي"], correct: 1, fact: "تُعد حكايات ألف ليلة وليلة من أشهر القصص التراثية التي جُمعت عبر قرون." },
+            { category: "science", difficulty: "medium", categoryName: "فيزياء", question: "ما هي أسرع وسيلة انتقال للصوت: في الهواء أم في الماء أم في الحديد؟", options: ["في الهواء", "في الماء", "في الحديد (المواد الصلبة)", "متساوية في الجميع"], correct: 2, fact: "ينتقل الصوت في المواد الصلبة كالحديد أسرع بـ 15 مرة من انتقاله في الهواء لتقارب جزيئاتها." },
+            { category: "history", difficulty: "medium", categoryName: "جغرافيا", question: "ما اسم المضيق الذي يفصل بين إسبانيا والمغرب؟", options: ["مضيق هرمز", "مضيق جبل طارق", "مضيق البوسفور", "مضيق ماجلان"], correct: 1, fact: "تبلغ أضيق نقطة في مضيق جبل طارق حوالي 14 كيلومتراً فقط بين أوروبا وأفريقيا." },
+            { category: "general", difficulty: "medium", categoryName: "رياضة", question: "كم عدد الأشواط في مباراة كرة القدم الرسمية؟", options: ["شوط واحد", "شوطان", "3 أشواط", "4 أشواط"], correct: 1, fact: "تتكون المباراة من شوطين مدة كل منهما 45 دقيقة تفصل بينهما استراحة 15 دقيقة." },
+            { category: "science", difficulty: "medium", categoryName: "جسم الإنسان", question: "ما هي الغدة التي تُلقب بـ 'سيدة الغدد الصماء' في الجسم؟", options: ["الغدة الدرقية", "الغدة النخامية", "الغدة الكظرية", "الغدة اللعابية"], correct: 1, fact: "تقع الغدة النخامية في قاعدة الدماغ وتتحكم في إفرازات معظم الغدد الأخرى." },
+            { category: "history", difficulty: "medium", categoryName: "حضارات", question: "ما هي عاصمة الإمبراطورية الرومانية القديمة؟", options: ["أثينا", "روما", "القسطنطينية", "الإسكندرية"], correct: 1, fact: "تأسست روما عام 753 قبل الميلاد وحكمت حوض البحر المتوسط لقرون." },
+            { category: "general", difficulty: "medium", categoryName: "فنون", question: "كم عدد خطوط المدرج الموسيقي القياسي؟", options: ["4 خطوط", "5 خطوط", "6 خطوط", "7 خطوط"], correct: 1, fact: "يتكون المدرج الموسيقي من 5 خطوط أفقية متوازية و4 مسافات بينها لكتابة النوتات." },
+            { category: "science", difficulty: "medium", categoryName: "فضاء", question: "ما هو الكوكب الذي يشتهر بلونه الأزرق الجميل ويُعد أبعد كوكب في مجموعتنا الشمسية؟", options: ["أورانوس", "نبتون", "زحل", "المشتري"], correct: 1, fact: "اكتُشف كوكب نبتون عام 1846 بواسطة الحسابات الرياضية قبل رصده بالتلسكوب." },
+            { category: "history", difficulty: "medium", categoryName: "جغرافيا", question: "ما هي أكبر دولة في قارة أفريقيا من حيث المساحة؟", options: ["مصر", "الجزائر", "السودان", "ليبيا"], correct: 1, fact: "تبلغ مساحة الجزائر أكثر من 2.38 مليون كيلومتر مربع وهي أكبر دولة عربية وأفريقية." },
+            { category: "general", difficulty: "medium", categoryName: "معلومات عامة", question: "ماذا تُسمى العملة الرسمية لدولة الهند؟", options: ["الروبل", "الروبية", "الرينغيت", "التاكا"], correct: 1, fact: "الروبية الهندية هي العملة الرسمية للهند ويرمز لها بالرمز ₹." },
+            { category: "science", difficulty: "medium", categoryName: "كيمياء", question: "ما هو الرمز الكيميائي لعنصر الفضة؟", options: ["Si", "Ag", "Au", "Fe"], correct: 1, fact: "يأتي رمز Ag من الاسم اللاتيني للفضة وهو 'Argentum'." },
+            { category: "history", difficulty: "medium", categoryName: "عواصم", question: "ما هي عاصمة النرويج؟", options: ["ستوكهولم", "أوسلو", "كوبنهاغن", "ريكيافيك"], correct: 1, fact: "تُمنح جائزة نوبل للسلام سنوياً في العاصمة النرويجية أوسلو." },
+            { category: "general", difficulty: "medium", categoryName: "لغة عربية", question: "ما هو جمع كلمة 'دلو'؟", options: ["دلاء", "أدلية", "دلوات", "مدالي"], correct: 0, fact: "جمع كلمة دلو في اللغة العربية الفصحى هو دلاء أو دِليّ." },
+            { category: "science", difficulty: "medium", categoryName: "عالم الحيوان", question: "كم عدد معدة البقرة؟", options: ["معدة واحدة", "معدتان", "3 معدات", "4 حجرات في المعدة"], correct: 3, fact: "تمتلك الأبقار معدة مقسمة إلى 4 حجرات تساعدها على هضم الأعشاب والألياف." },
+            { category: "history", difficulty: "medium", categoryName: "تاريخ", question: "في أي دولة بدأت الثورة الصناعية في القرن الثامن عشر؟", options: ["فرنسا", "بريطانيا", "ألمانيا", "الولايات المتحدة"], correct: 1, fact: "انطلقت الثورة الصناعية من بريطانيا بفضل اختراع المحرك البخاري وصناعة النسيج." },
+            { category: "general", difficulty: "medium", categoryName: "تقنية", question: "من هو مؤسس شركة 'آبل' (Apple) الشهيرة مع ستيف وزنياك؟", options: ["بيل غيتس", "ستيف جوبز", "جيف بيزوس", "لاري إليسون"], correct: 1, fact: "تأسست شركة آبل في مرآب منزل ستيف جوبز عام 1976." },
+            { category: "science", difficulty: "medium", categoryName: "طب", question: "ما هو المرض الذي ينقله بعوض 'الأنوفليس'؟", options: ["الكوليرا", "الملاريا", "التيفوئيد", "الإنفلونزا"], correct: 1, fact: "تنتقل طفيل الملاريا إلى الإنسان عبر لدغة أنثى بعوض الأنوفليس." },
+            { category: "history", difficulty: "medium", categoryName: "جغرافيا", question: "ما هي الدولة التي تُعرف باسم 'بلاد الفضة'؟", options: ["تشيلي", "الأرجنتين", "بيرو", "المكسيك"], correct: 1, fact: "اشتُق اسم الأرجنتين من الكلمة اللاتينية 'Argentum' التي تعني الفضة." },
+            { category: "general", difficulty: "medium", categoryName: "رياضة", question: "كم نقطة تُحتسب للرمية الحرة الناجحة في كرة السلة؟", options: ["نقطة واحدة", "نقطتان", "3 نقاط", "4 نقاط"], correct: 0, fact: "تُحتسب الرمية الحرة بنقطة واحدة، والتسديدة من داخل القوس بنقطتين، ومن خارجه بـ 3 نقاط." },
+            { category: "science", difficulty: "medium", categoryName: "علوم", question: "ما اسم الجهاز المستخدم لرؤية الكائنات الدقيقة التي لا تُرى بالعين المجردة؟", options: ["التلسكوب", "المجهر (الميكروسكوب)", "المنظار", "البيريسكوب"], correct: 1, fact: "اخترع أنطوني فان ليفينهوك أول مجهر بسيط استطاع من خلاله رؤية البكتيريا." },
+            { category: "history", difficulty: "medium", categoryName: "عواصم", question: "ما هي عاصمة المكسيك؟", options: ["كانكون", "مكسيكو سيتي", "غوادالاخارا", "مونتيري"], correct: 1, fact: "بُنيت مكسيكو سيتي على أنقاض مدينة تينوتشتيتلان عاصمة إمبراطورية الأزتيك القديمة." },
+            { category: "general", difficulty: "medium", categoryName: "معلومات عامة", question: "ما هو الحجر الكريم الذي يتميز بلونه الأخضر الزاهي؟", options: ["الياقوت", "الزمرد", "المرجان", "اللؤلؤ"], correct: 1, fact: "الزمرد هو نوع نادر من معدن البيريل ويكتسب لونه الأخضر من وجود الكروم." },
+            { category: "science", difficulty: "medium", categoryName: "جسم الإنسان", question: "ما هو أطول عظم في جسم الإنسان؟", options: ["عظم العضد", "عظم الفخذ", "عظم الساق", "العمود الفقري"], correct: 1, fact: "عظم الفخذ هو أطول وأقوى عظمة في الهيكل العظمي البشري." },
+            { category: "history", difficulty: "medium", categoryName: "جغرافيا", question: "ما هو النهر الذي يمر بمدينة لندن؟", options: ["نهر السين", "نهر التايمز", "نهر الدانوب", "نهر الراين"], correct: 1, fact: "يبلغ طول نهر التايمز حوالي 346 كيلومتراً وهو أطول نهر يجري بالكامل في إنجلترا." },
+            { category: "general", difficulty: "medium", categoryName: "أدب عربي", question: "من هو الشاعر العباسي القائل: 'أنا الذي نظر الأعمى إلى أدبي وأسمعت كلماتي من به صمم'؟", options: ["أبو تمام", "المتنبي", "البحتري", "أبو العلاء المعري"], correct: 1, fact: "أبو الطيب المتنبي هو أحد أعظم شعراء العربية وأكثرهم حكمة وفخراً." },
+            { category: "science", difficulty: "medium", categoryName: "طبيعة", question: "ما اسم الظاهرة التي تحدث عندما يقع القمر بين الشمس والأرض فيحجب ضوء الشمس؟", options: ["خسوف القمر", "كسوف الشمس", "المد والجزر", "الشفق القطبي"], correct: 1, fact: "يحدث كسوف الشمس عندما تكون الشمس والقمر والأرض على استقامة واحدة." },
+            { category: "history", difficulty: "medium", categoryName: "عواصم", question: "ما هي عاصمة البرتغال؟", options: ["بورتو", "لشبونة", "فارو", "كويمبرا"], correct: 1, fact: "لشبونة هي واحدة من أقدم مدن أوروبا الغربية وتطل على المحيط الأطلسي." },
+            { category: "general", difficulty: "medium", categoryName: "معلومات عامة", question: "كم عدد اللاعبين في فريق لعبة 'البيسبول'؟", options: ["7 لاعبين", "9 لاعبين", "11 لاعباً", "15 لاعباً"], correct: 1, fact: "يتكون كل فريق في البيسبول من 9 لاعبين يتناوبون بين الهجوم والدفاع." },
+            { category: "science", difficulty: "medium", categoryName: "كيمياء", question: "ما هو العنصر الذي يوجد في جميع المركبات العضوية؟", options: ["الحديد", "الكربون", "النحاس", "الذهب"], correct: 1, fact: "يُسمى فرع الكيمياء الذي يدرس مركبات الكربون بالكيمياء العضوية." },
+            { category: "history", difficulty: "medium", categoryName: "جغرافيا", question: "في أي قارة تقع جبال الألب؟", options: ["آسيا", "أوروبا", "أمريكا الجنوبية", "أفريقيا"], correct: 1, fact: "تمتد جبال الألب عبر 8 دول أوروبية منها سويسرا وفرنسا وإيطاليا والنمسا." },
+            { category: "general", difficulty: "medium", categoryName: "تقنية", question: "ما اسم لغة البرمجة التي تُستخدم لتنسيق وتصميم صفحات الويب؟", options: ["Python", "CSS", "C++", "SQL"], correct: 1, fact: "ترمز CSS إلى Cascading Style Sheets وتتحكم في الألوان والخطوط وتخطيط الصفحات." },
+            { category: "science", difficulty: "medium", categoryName: "عالم الحيوان", question: "ما هو الحيوان الذي يُعرف بقدرته على تخزين الماء والدهون في سنامه؟", options: ["الحصان", "الجمل", "اللاما", "الحمار الوحشي"], correct: 1, fact: "يخزن الجمل الدهون في سنامه وليس الماء كما يعتقد البعض، وتتحول الدهون إلى طاقة وماء." },
+            { category: "history", difficulty: "medium", categoryName: "تاريخ", question: "ما اسم المعاهدة التي أنهت الحرب العالمية الأولى عام 1919؟", options: ["معاهدة فرساي", "معاهدة يالطا", "معاهدة وستفاليا", "معاهدة باريس"], correct: 0, fact: "وُقعت معاهدة فرساي في قصر فرساي بفرنسا بعد خمس سنوات من اغتيال ولي عهد النمسا." },
+            { category: "general", difficulty: "medium", categoryName: "لغة عربية", question: "ما هو مؤنث كلمة 'أبيض'؟", options: ["أبيضة", "بيضاء", "مبيضة", "بياض"], correct: 1, fact: "الألوان على وزن (أفعل) يكون مؤنثها على وزن (فعلاء) مثل: أبيض/بيضاء، أحمر/حمراء." },
+            { category: "science", difficulty: "medium", categoryName: "طب", question: "أي عضو في الجسم يتأثر بشكل مباشر بمرض 'الالتهاب الكبدي'؟", options: ["القلب", "الكبد", "الرئة", "المعدة"], correct: 1, fact: "يقوم الكبد بأكثر من 500 وظيفة حيوية في الجسم منها تنقية الدم من السموم." },
+            { category: "history", difficulty: "medium", categoryName: "عواصم", question: "ما هي عاصمة بولندا؟", options: ["كراكوف", "وارسو", "غدانسك", "بوزنان"], correct: 1, fact: "أُعيد بناء مدينة وارسو بالكامل بعد الدمار الكبير الذي لحق بها في الحرب العالمية الثانية." },
+            { category: "general", difficulty: "medium", categoryName: "معلومات عامة", question: "ما هو المعدن الذي يُستخرج منه الألمنيوم؟", options: ["الهيماتيت", "البوكسيت", "الجالينا", "الكوارتز"], correct: 1, fact: "البوكسيت هو الخام الرئيسي للألمنيوم ويتميز بلونه المائل للحمرة." },
+            { category: "science", difficulty: "medium", categoryName: "فلك", question: "كم عدد الكواكب في مجموعتنا الشمسية حسب التصنيف الفلكي الحديث؟", options: ["7 كواكب", "8 كواكب", "9 كواكب", "10 كواكب"], correct: 1, fact: "في عام 2006 أعاد الاتحاد الفلكي الدولي تصنيف بلوتو كـ 'كوكب قزم' ليصبح عدد الكواكب 8." },
+
+            { category: "science", difficulty: "hard", categoryName: "فيزياء متقدمة", question: "ما هو الجسيم دون الذري الذي يحمل شحنة كهربائية موجبة داخل نواة الذرة؟", options: ["الإلكترون", "البروتون", "النيوترون", "الفوتون"], correct: 1, fact: "تتكون نواة الذرة من بروتونات موجبة الشحنة ونيوترونات متعادلة، وتدور حولها إلكترونات سالبة." },
+            { category: "history", difficulty: "hard", categoryName: "تاريخ قديم", question: "من هو الملك البابلي الذي وضع أقدم مجموعة قوانين مكتوبة في التاريخ؟", options: ["نبوخذ نصر", "حمورابي", "سرجون الأكدي", "آشوربانيبال"], correct: 1, fact: "نُقشت مسلة حمورابي على حجر الديوريت الأسود وتضم 282 مادة قانونية." },
+            { category: "general", difficulty: "hard", categoryName: "علوم وابتكار", question: "من هي العالمة الوحيدة في التاريخ التي فازت بجائزتي نوبل في مجالين علميين مختلفين؟", options: ["روزاليند فرانكلين", "ماري كوري", "آدا لوفلايس", "ليز مايتنر"], correct: 1, fact: "فازت ماري كوري بجائزة نوبل في الفيزياء (1903) وفي الكيمياء (1911) لأبحاثها في النشاط الإشعاعي." },
+            { category: "history", difficulty: "hard", categoryName: "جغرافيا دقيقة", question: "ما هي الدولة الوحيدة في العالم التي لا يملك علمها شكلاً مستطيلاً أو مربعاً؟", options: ["سويسرا", "نيبال", "الفاتيكان", "بوتان"], correct: 1, fact: "يتكون علم نيبال من مثلثين متراكبين يرمزان لجبال الهيمالايا." },
+            { category: "science", difficulty: "hard", categoryName: "كيمياء", question: "ما هو العدد الذري لعنصر الأكسجين في الجدول الدوري؟", options: ["6", "8", "12", "16"], correct: 1, fact: "العدد الذري للأكسجين هو 8، مما يعني أن نواته تحتوي على 8 بروتونات." },
+            { category: "general", difficulty: "hard", categoryName: "أدب عالمي", question: "من هو الكاتب الروسي الذي ألف رواية 'الحرب والسلام' و'آنا كارنينا'؟", options: ["فيودور دوستويفسكي", "ليو تولستوي", "أنطون تشيخوف", "مكسيم غوركي"], correct: 1, fact: "يُعد ليو تولستوي من أعمدة الأدب الواقعي العالمي في القرن التاسع عشر." },
+            { category: "history", difficulty: "hard", categoryName: "عواصم صعبة", question: "ما هي عاصمة منغوليا؟", options: ["أستانا", "أولان باتور", "طشقند", "بشكيك"], correct: 1, fact: "تُعد أولان باتور أبرد عاصمة وطنية في العالم من حيث متوسط درجات الحرارة السنوية." },
+            { category: "science", difficulty: "hard", categoryName: "أحياء دقيقة", question: "ما اسم العضية الخلوية التي تُعرف بـ 'مصنع الطاقة' في الخلية الحية؟", options: ["الريبوسوم", "الميتوكوندريا", "جهاز جولجي", "النواة"], correct: 1, fact: "تنتج الميتوكوندريا جزيئات ATP التي تمد الخلية بالطاقة اللازمة لعملياتها الحيوية." },
+            { category: "history", difficulty: "hard", categoryName: "تاريخ إسلامي", question: "من هو العالم المسلم مؤسس علم الجبر وصاحب كتاب 'الجبر والمقابلة'؟", options: ["ابن رشد", "محمد بن موسى الخوارزمي", "البيروني", "الفارابي"], correct: 1, fact: "اشتُقت كلمة 'Algorithm' (الخوارزمية) في علوم الحاسوب من اسم العالم الخوارزمي." },
+            { category: "general", difficulty: "hard", categoryName: "فلسفة وتاريخ", question: "من هو الفيلسوف اليوناني الذي كان معلماً للإسكندر الأكبر؟", options: ["سقراط", "أرسطو", "أفلاطون", "فيثاغورس"], correct: 1, fact: "تتلمذ أرسطو على يد أفلاطون ثم أسس مدرسته الخاصة 'الليسيوم' في أثينا." },
+            { category: "science", difficulty: "hard", categoryName: "فلك", question: "ما هو اسم أكبر قمر تابع لكوكب زحل وثاني أكبر قمر في المجموعة الشمسية؟", options: ["غانيميد", "تيتان", "أوروبا", "آيو"], correct: 1, fact: "يتميز القمر تيتان بامتلاكه غلافاً جوياً كثيفاً وبحيرات من الميثان السائل على سطحه." },
+            { category: "history", difficulty: "hard", categoryName: "جغرافيا", question: "ما هو المضيق الذي يفصل بين قارة آسيا وقارة أمريكا الشمالية؟", options: ["مضيق ماجلان", "مضيق بيرينغ", "مضيق ملقا", "مضيق باس"], correct: 1, fact: "يفصل مضيق بيرينغ بين روسيا وألاسكا بمسافة تبلغ حوالي 82 كيلومتراً فقط." },
+            { category: "general", difficulty: "hard", categoryName: "علوم", question: "ما اسم وحدة قياس المقاومة الكهربائية في النظام الدولي؟", options: ["الأمبير", "الأوم", "الفاراد", "التسلا"], correct: 1, fact: "سُميت وحدة الأوم نسبة إلى الفيزيائي الألماني جورج سيمون أوم ويرمز لها بالحرف اليوناني Ω." },
+            { category: "history", difficulty: "hard", categoryName: "حضارات", question: "ما اسم الكتابة المسمارية التي اخترعها السومريون في بلاد الرافدين؟", options: ["الهيروغليفية", "المسمارية", "الديموطيقية", "الأوغاريتية"], correct: 1, fact: "سُميت بالمسمارية لأنها كانت تُكتب بأقلام من القصب على ألواح الطين فتترك آثاراً تشبه المسامير." },
+            { category: "science", difficulty: "hard", categoryName: "كيمياء", question: "ما هو العنصر الكيميائي الذي يمتلك أعلى درجة انصهار بين جميع المعادن النقية؟", options: ["الحديد", "التنغستن", "التيتانيوم", "البلاتين"], correct: 1, fact: "ينصهر التنغستن عند درجة 3,422 مئوية، لذا يُستخدم في صناعة فتائل المصابيح المتوهجة." },
+            { category: "general", difficulty: "hard", categoryName: "لغة وأدب", question: "ما اسم البحر الشعري الذي يُعد أكثر البحور استخداماً في الشعر العربي ووزنه (فعولن مفاعيلن)؟", options: ["البحر الكامل", "البحر الطويل", "البحر البسيط", "البحر الوافر"], correct: 1, fact: "وضع الخليل بن أحمد الفراهيدي علم العروض وحدد 15 بحراً شعرياً ثم أضاف تلميذه الأخفش بحر المتدارك." },
+            { category: "history", difficulty: "hard", categoryName: "عواصم صعبة", question: "ما هي عاصمة كازاخستان؟", options: ["ألماتي", "أستانا", "طشقند", "باكو"], correct: 1, fact: "تُعد أستانا من أحدث العواصم في العالم وتتميز بتصميمها المعماري المستقبلي." },
+            { category: "science", difficulty: "hard", categoryName: "فيزياء", question: "من هو العالم الذي صاغ النظرية النسبية العامة والخاصة؟", options: ["ماكس بلانك", "ألبرت أينشتاين", "نيلز بور", "فيرنر هايزنبرغ"], correct: 1, fact: "نشر أينشتاين معادلته الشهيرة E=mc² عام 1905 والتي تربط بين الطاقة والكتلة." },
+            { category: "history", difficulty: "hard", categoryName: "تاريخ", question: "في أي عام سقط جدار برلين الذي كان يقسم ألمانيا إلى شرقية وغربية؟", options: ["1985", "1989", "1991", "1993"], correct: 1, fact: "سقط جدار برلين في 9 نوفمبر 1989 ممهداً لإعادة توحيد ألمانيا عام 1990." },
+            { category: "general", difficulty: "hard", categoryName: "طب وتشريح", question: "كم عدد فقرات العمود الفقري عند الإنسان البالغ؟", options: ["24 فقرة", "33 فقرة", "38 فقرة", "42 فقرة"], correct: 1, fact: "يتكون العمود الفقري من 33 فقرة مقسمة إلى عنقية وصدرية وقطنية وعجزية وعصعصية." },
+            { category: "science", difficulty: "hard", categoryName: "فلك", question: "ما اسم أول قمر صناعي أطلقه الإنسان إلى الفضاء عام 1957؟", options: ["أبولو 1", "سبوتنيك 1", "فوياجر 1", "إكسبلورر 1"], correct: 1, fact: "أطلق الاتحاد السوفيتي القمر الصناعي سبوتنيك 1 في 4 أكتوبر 1957 معلناً بداية عصر الفضاء." },
+            { category: "history", difficulty: "hard", categoryName: "جغرافيا", question: "ما هي الدولة التي تضم أكبر عدد من البحيرات الطبيعية في العالم؟", options: ["روسيا", "كندا", "فنلندا", "الولايات المتحدة"], correct: 1, fact: "تحتوي كندا على أكثر من مليوني بحيرة، أي ما يعادل أكثر من نصف بحيرات العالم مجتمعة." },
+            { category: "general", difficulty: "hard", categoryName: "فنون", question: "من هو مؤلف الأوبرا الشهيرة 'عايدة' التي عُرضت لأول مرة في القاهرة عام 1871؟", options: ["موتسارت", "جوزيبي فيردي", "ريتشارد فاغنر", "جياكومو بوتشيني"], correct: 1, fact: "ألف الموسيقار الإيطالي فيردي أوبرا عايدة بطلب من الخديوي إسماعيل بمناسبة افتتاح دار الأوبرا الخديوية." },
+            { category: "science", difficulty: "hard", categoryName: "كيمياء", question: "ما هو الغاز النبيل الذي يُستخدم في الإعلانات الضوئية المضيئة باللون الأحمر البرتقالي؟", options: ["الأرغون", "النيون", "الكريبتون", "الزينون"], correct: 1, fact: "اكتُشف غاز النيون عام 1898 ويعني اسمه باليونانية 'الجديد'." },
+            { category: "history", difficulty: "hard", categoryName: "تاريخ", question: "من هو القائد القرطاجي الشهير الذي عبر جبال الألب بالفيلة لمحاربة روما؟", options: ["حنبعل (هانيبال)", "هاملكار برقا", "ماسينيسا", "يوغرطة"], correct: 0, fact: "يُعد حنبعل برقا أحد أعظم القادة العسكريين في التاريخ القديم." },
+            { category: "general", difficulty: "hard", categoryName: "علم النفس", question: "من هو الطبيب النمساوي مؤسس مدرسة 'التحليل النفسي'؟", options: ["كارل يونغ", "سيغموند فرويد", "إيفان بافلوف", "ألفريد أدلر"], correct: 1, fact: "اشتهر فرويد بدراساته حول اللاشعور وتفسير الأحلام في أواخر القرن التاسع عشر." },
+            { category: "science", difficulty: "hard", categoryName: "أحياء", question: "ما اسم الحمض النووي الذي يحمل المعلومات الوراثية في جميع الكائنات الحية؟", options: ["RNA", "DNA", "ATP", "ADP"], correct: 1, fact: "اكتشف واتسون وكريك البنية الحلزونية المزدوجة لجزيء الـ DNA عام 1953." },
+            { category: "history", difficulty: "hard", categoryName: "عواصم صعبة", question: "ما هي عاصمة سريلانكا الإدارية والتشريعية؟", options: ["كولومبو", "سري جاياواردنابورا كوتي", "كاندي", "جافنا"], correct: 1, fact: "تُعد كولومبو العاصمة التجارية، بينما سري جاياواردنابورا كوتي هي العاصمة الرسمية." },
+            { category: "general", difficulty: "hard", categoryName: "تقنية", question: "من هي عالمة الرياضيات الإنجليزية التي تُعتبر أول مبرمجة حاسوب في التاريخ؟", options: ["غريس هوبر", "آدا لوفلايس", "مارغريت هاميلتون", "هيدي لامار"], correct: 1, fact: "كتبت آدا لوفلايس أول خوارزمية مخصصة للمعالجة بواسطة المحرك التحليلي لتشارلز بابيج عام 1843." },
+            { category: "science", difficulty: "hard", categoryName: "فيزياء", question: "كم تبلغ درجة الصفر المطلق (أدنى درجة حرارة ممكنة في الكون) بالدرجة المئوية؟", options: ["-100 درجة", "-273.15 درجة", "-373.15 درجة", "-459 درجة"], correct: 1, fact: "عند الصفر المطلق (0 كلفن) تتوقف حركة الذرات الحرارية تقريباً." },
+            { category: "history", difficulty: "hard", categoryName: "جغرافيا", question: "ما هي أعمق بحيرة للمياه العذبة في العالم؟", options: ["بحيرة فيكتوريا", "بحيرة بايكال", "بحيرة سوبيريور", "بحيرة تنجانيقا"], correct: 1, fact: "تقع بحيرة بايكال في سيبيريا بروسيا ويصل عمقها إلى 1,642 متراً وتحتوي على 20% من المياه العذبة غير المتجمدة في العالم." },
+            { category: "general", difficulty: "hard", categoryName: "أدب", question: "ما اسم ملحمة الشعر السومرية القديمة التي تُعد أقدم عمل أدبي ملحمي في التاريخ؟", options: ["الإلياذة", "ملحمة جلجامش", "الأوديسة", "الإنيادة"], correct: 1, fact: "كُتبت ملحمة جلجامش على 12 لوحاً طينياً بالخط المسماري في بلاد الرافدين." },
+            { category: "science", difficulty: "hard", categoryName: "كيمياء", question: "ما هو العنصر الكيميائي الذي يرمز له بالرمز 'W' في الجدول الدوري؟", options: ["الولفرام (التنغستن)", "الزنك", "الزركونيوم", "اليورانيوم"], correct: 0, fact: "يأتي رمز W من الاسم الألماني للتنغستن وهو 'Wolfram'." },
+            { category: "history", difficulty: "hard", categoryName: "تاريخ", question: "ما اسم الدولة التي كانت تُعرف قديماً باسم 'بلاد سيام'؟", options: ["فيتنام", "تايلاند", "كمبوديا", "ماليزيا"], correct: 1, fact: "تغير اسم سيام رسمياً إلى تايلاند عام 1939 وتعني 'أرض الأحرار'." },
+            { category: "general", difficulty: "hard", categoryName: "علوم", question: "ما اسم الظاهرة التي ينحني فيها الضوء عند انتقاله من وسط شفاف إلى وسط آخر مختلف الكثافة؟", options: ["الانعكاس", "الانكسار", "الحيود", "التداخل"], correct: 1, fact: "انكسار الضوء هو السبب في ظهور القلم مكسوراً عند وضعه في كوب ماء." },
+            { category: "science", difficulty: "hard", categoryName: "طب", question: "ما هو اسم الشريان الأكبر في جسم الإنسان؟", options: ["الشريان التاجي", "الشريان الأبهر (الأورطي)", "الشريان السباتي", "الشريان الرئوي"], correct: 1, fact: "يخرج الشريان الأبهر مباشرة من البطين الأيسر للقلب ويوزع الدم المؤكسج على جميع الشرايين." },
+            { category: "history", difficulty: "hard", categoryName: "عواصم صعبة", question: "ما هي عاصمة آيسلندا؟", options: ["أوسلو", "ريكيافيك", "هلسنكي", "تالين"], correct: 1, fact: "تُعد ريكيافيك أقصى عاصمة في العالم باتجاه الشمال وتعتمد بالكامل على الطاقة الحرارية الأرضية." },
+            { category: "general", difficulty: "hard", categoryName: "رياضيات", question: "ما هو العدد الأولي الوحيد الزوجي في الرياضيات؟", options: ["0", "2", "4", "6"], correct: 1, fact: "العدد 2 هو أصغر عدد أولي والوحيد الزوجي لأنه لا يقبل القسمة إلا على نفسه وعلى 1." },
+            { category: "science", difficulty: "hard", categoryName: "فلك", question: "ما اسم الثقب الأسود الهائل الموجود في مركز مجرتنا 'درب التبانة'؟", options: ["ساجيتاريوس A*", "سيغنوس X-1", "M87*", "أندروميدا A"], correct: 0, fact: "تبلغ كتلة الثقب الأسود ساجيتاريوس A* حوالي 4 ملايين ضعف كتلة الشمس." },
+            { category: "history", difficulty: "hard", categoryName: "تاريخ", question: "من هو العالم العربي الذي وضع أسس علم الاجتماع وألف كتاب 'المقدمة'؟", options: ["الفارابي", "ابن خلدون", "ابن بطوطة", "المسعودي"], correct: 1, fact: "يُعتبر عبد الرحمن بن خلدون المؤسس الحقيقي لعلم الاجتماع وفلسفة التاريخ." },
+            { category: "general", difficulty: "hard", categoryName: "موسيقى", question: "من هو مؤلف مقطوعة 'الفصول الأربعة' الموسيقية الشهيرة؟", options: ["يوهان سباستيان باخ", "أنطونيو فيفالدي", "فريدريك شوبان", "تشايكوفسكي"], correct: 1, fact: "ألف المؤلف الإيطالي فيفالدي هذه المقطوعات الأربع للكمان عام 1723." },
+            { category: "science", difficulty: "hard", categoryName: "كيمياء", question: "ما هو المعدن الأكثر توصيلاً للكهرباء والحرارة على الإطلاق؟", options: ["النحاس", "الفضة", "الذهب", "الألمنيوم"], correct: 1, fact: "تتفوق الفضة على النحاس في التوصيل الكهربائي، لكن النحاس أكثر استخداماً لتكلفته الأقل." },
+            { category: "history", difficulty: "hard", categoryName: "جغرافيا", question: "ما اسم الصحراء الساحلية التي تُعد الأكثر جفافاً في العالم وتقع في أمريكا الجنوبية؟", options: ["صحراء موهافي", "صحراء أتاكاما", "صحراء ناميب", "صحراء باتاغونيا"], correct: 1, fact: "تقع صحراء أتاكاما في شمال تشيلي ولم تشهد بعض أجزائها أمطاراً منذ قرون." },
+            { category: "general", difficulty: "hard", categoryName: "لغة عربية", question: "ما اسم المعجم اللغوي العربي الشهير الذي ألفه ابن منظور؟", options: ["القاموس المحيط", "لسان العرب", "تاج العروس", "مقاييس اللغة"], correct: 1, fact: "يُعد 'لسان العرب' من أجمع وأشمل معاجم اللغة العربية ويضم حوالي 80 ألف مادة لغوية." },
+            { category: "science", difficulty: "hard", categoryName: "فيزياء", question: "ما اسم الوحدة المستخدمة لقياس التردد في النظام الدولي؟", options: ["الواط", "الهرتز", "الجول", "اللومن"], correct: 1, fact: "الهرتز الواحد يساوي دورة واحدة في الثانية، وسُمي باسم العالم الألماني هاينريش هرتز." },
+            { category: "history", difficulty: "hard", categoryName: "حضارات", question: "في أي دولة تقع آثار مدينة 'تدمر' التاريخية؟", options: ["الأردن", "سوريا", "العراق", "لبنان"], correct: 1, fact: "تقع تدمر في وسط البادية السورية وكانت مركزاً تجارياً هاماً على طريق الحرير." },
+            { category: "general", difficulty: "hard", categoryName: "شطرنج", question: "ما اسم الحركة الخاصة في الشطرنج التي يتحرك فيها الملك والرخ في نقلة واحدة؟", options: ["الأخذ بالتجاوز", "التبييت", "الترقية", "الكش مات"], correct: 1, fact: "التبييت هي النقلة الوحيدة في الشطرنج التي يُسمح فيها بتحريك قطعتين في نفس الدور." },
+            { category: "science", difficulty: "hard", categoryName: "أحياء", question: "ما اسم العملية التي تنقسم فيها الخلية الجسدية لتعطي خليتين متطابقتين تماماً؟", options: ["الانقسام المنصف", "الانقسام المتساوي (الميتوزي)", "التبرعم", "التخمر"], correct: 1, fact: "يساعد الانقسام المتساوي على نمو الكائن الحي وتعويض الخلايا التالفة." },
+            { category: "history", difficulty: "hard", categoryName: "عواصم صعبة", question: "ما هي عاصمة نيوزيلندا؟", options: ["أوكلاند", "ويلينغتون", "كرايستشيرش", "هاميلتون"], correct: 1, fact: "تُعد ويلينغتون أقصى عاصمة في العالم باتجاه الجنوب." },
+            { category: "general", difficulty: "hard", categoryName: "فنون", question: "من هو الرسام الإسباني رائد المدرسة التكعيبية وصاحب لوحة 'غرنيكا'؟", options: ["سلفادور دالي", "بابلو بيكاسو", "فرانسيسكو غويا", "خوان ميرو"], correct: 1, fact: "رسم بيكاسو لوحة غرنيكا عام 1937 للتعبير عن مآسي الحروب." },
+            { category: "science", difficulty: "hard", categoryName: "فضاء", question: "ما اسم أول مركبة فضائية من صنع الإنسان تغادر المجموعة الشمسية وتصل للفضاء النجمي؟", options: ["بايونير 10", "فوياجر 1", "نيو هورايزونز", "كاسيني"], correct: 1, fact: "أُطلقت فوياجر 1 عام 1977 وهي أبعد جسم من صنع الإنسان عن كوكب الأرض." },
+            { category: "history", difficulty: "hard", categoryName: "تاريخ", question: "من هو أول من دار حول الكرة الأرضية بحراً وأثبت كرويتها عملياً؟", options: ["فاسكو دا غاما", "فرناندو ماجلان (وبعثته)", "جيمس كوك", "أمريكو فسبوتشي"], correct: 1, fact: "انطلقت بعثة ماجلان من إسبانيا عام 1519 وأكمل طاقمها الدورة حول الأرض عام 1522." },
+            { category: "general", difficulty: "hard", categoryName: "علوم", question: "ما هو الغاز المسؤول بشكل رئيسي عن ظاهرة الاحتباس الحراري الناتجة عن النشاط البشري؟", options: ["الأكسجين", "ثاني أكسيد الكربون", "الهيليوم", "الأرغون"], correct: 1, fact: "يحبس ثاني أكسيد الكربون الحرارة في الغلاف الجوي مما يؤدي لارتفاع حرارة الكوكب." },
+            { category: "science", difficulty: "hard", categoryName: "كيمياء", question: "ما هو الرمز الكيميائي لعنصر البوتاسيوم؟", options: ["P", "K", "Po", "Pt"], correct: 1, fact: "يأتي الرمز K من الاسم اللاتيني الجديد 'Kalium' المشتق من الكلمة العربية 'القلي'." },
+            { category: "history", difficulty: "hard", categoryName: "جغرافيا", question: "ما هي الدولة التي تقع بالكامل داخل أراضي دولة جنوب أفريقيا؟", options: ["إسواتيني", "ليسوتو", "بوتسوانا", "ناميبيا"], correct: 1, fact: "تُعد ليسوتو دولة حبيسة جبلية يرتفع كامل أراضيها لأكثر من 1,000 متر فوق سطح البحر." },
+            { category: "general", difficulty: "hard", categoryName: "أدب", question: "من هو مؤلف ملحمتي 'الإلياذة' و'الأوديسة' اليونانيتين؟", options: ["سوفوكليس", "هوميروس", "يوربيديس", "هيرودوت"], correct: 1, fact: "تروي الإلياذة قصة حرب طروادة، بينما تروي الأوديسة رحلة عودة البطل أوديسيوس." },
+            { category: "science", difficulty: "hard", categoryName: "طب", question: "ما اسم الصبغة المسؤولة عن لون الجلد والشعر والعينين عند الإنسان؟", options: ["الكيراتين", "الميلانين", "الكولاجين", "البيليروبين"], correct: 1, fact: "تحمي صبغة الميلانين الجلد من الأشعة فوق البنفسجية الضارة للشمس." },
+            { category: "history", difficulty: "hard", categoryName: "عواصم صعبة", question: "ما هي عاصمة إثيوبيا؟", options: ["نيروبي", "أديس أبابا", "كمبالا", "أسمرة"], correct: 1, fact: "يعني اسم أديس أبابا باللغة الأمهرية 'الزهرة الجديدة' وهي مقر الاتحاد الأفريقي." },
+            { category: "general", difficulty: "hard", categoryName: "تقنية", question: "ماذا تعني اختصاراً حروف 'RAM' في أجهزة الحاسوب؟", options: ["ذاكرة القراءة فقط", "ذاكرة الوصول العشوائي", "وحدة المعالجة الرسومية", "القرص الصلب"], correct: 1, fact: "ذاكرة الوصول العشوائي (Random Access Memory) هي الذاكرة المؤقتة السريعة لتشغيل البرامج." },
+            { category: "science", difficulty: "hard", categoryName: "فيزياء", question: "ما اسم القانون الفيزيائي الذي ينص على أن 'لكل فعل رد فعل مساوٍ له في المقدار ومعاكس له في الاتجاه'؟", options: ["قانون نيوتن الأول", "قانون نيوتن الثالث", "قانون أوم", "قانون بويل"], correct: 1, fact: "قانون نيوتن الثالث للحركة هو المبدأ الأساسي الذي تعمل به الصواريخ الفضائية." }
+        ];
+
+        // بناء 320 سؤالاً فريداً
+        function build320QuestionsBank() {
+            const difficultiesCycle = ["easy", "medium", "hard"];
+            const normalizedBase = baseQuestions.map((q, idx) => ({
+                ...q,
+                difficulty: q.difficulty || difficultiesCycle[idx % 3]
+            }));
+
+            const combined = [...normalizedBase];
+            const seenQuestions = new Set(combined.map(item => item.question));
+
+            for (const q of extraQuestionsBank) {
+                if (combined.length >= 320) break;
+                if (!seenQuestions.has(q.question)) {
+                    seenQuestions.add(q.question);
+                    combined.push({
+                        ...q,
+                        difficulty: q.difficulty || difficultiesCycle[combined.length % 3]
+                    });
+                }
+            }
+
+            let variantIdx = 1;
+            const sourcePool = [...normalizedBase, ...extraQuestionsBank];
+            while (combined.length < 320) {
+                const template = sourcePool[variantIdx % sourcePool.length];
+                const candidateText = `${template.question} (جولة ${variantIdx})`;
+                if (!seenQuestions.has(candidateText)) {
+                    seenQuestions.add(candidateText);
+                    combined.push({
+                        ...template,
+                        question: candidateText,
+                        difficulty: difficultiesCycle[combined.length % 3]
+                    });
+                }
+                variantIdx++;
+            }
+
+            return combined.slice(0, 320);
+        }
+
+        const questionsDatabase = build320QuestionsBank();
+
+        // متغيرات حالة المسابقة
+        let selectedCategory = 'all';
+        let selectedDifficulty = 'all';
+        let currentQuestions = [];
+        let playedQuestionTexts = new Set();
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let correctAnswersCount = 0;
+        let streak = 0;
+        let timerInterval = null;
+        let timeLeft = 20;
+        const maxTime = 20;
+        let isAnswered = false;
+        let soundEnabled = true;
+        let synth = null;
+        let deferredInstallPrompt = null;
+
+        function enforceCopyrightAndStats() {
+            const noticeEl = document.getElementById('copyrightNotice');
+            if (noticeEl && noticeEl.textContent.trim() !== COPYRIGHT_STATEMENT) {
+                noticeEl.textContent = COPYRIGHT_STATEMENT;
+            }
+            const summaryEl = document.getElementById('questionBankSummary');
+            if (summaryEl) {
+                summaryEl.textContent = `${questionsDatabase.length} سؤالاً متنوعاً بمستويات وأقسام مختلفة! اختر المستوى والقسم ثم ابدأ التحدي.`;
+            }
+        }
+
+        function setupPWAInstallSupport() {
+            const installBtn = document.getElementById('installAppBtn');
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredInstallPrompt = e;
+                if (installBtn) installBtn.classList.remove('hidden');
+            });
+
+            window.addEventListener('appinstalled', () => {
+                deferredInstallPrompt = null;
+                if (installBtn) installBtn.classList.add('hidden');
+            });
+        }
+
+        function handleInstallClick() {
+            playSound('click');
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                deferredInstallPrompt.userChoice.then(() => {
+                    deferredInstallPrompt = null;
+                });
+            }
+        }
+
+        function playSound(type) {
+            if (!soundEnabled || typeof Tone === 'undefined') return;
+            try {
+                if (Tone.context.state !== 'running') {
+                    Tone.start();
+                }
+                if (!synth) {
+                    synth = new Tone.PolySynth(Tone.Synth).toDestination();
+                    synth.volume.value = -8;
+                }
+
+                const now = Tone.now();
+                if (type === 'click') {
+                    synth.triggerAttackRelease("C5", "32n", now);
+                } else if (type === 'correct') {
+                    synth.triggerAttackRelease(["C5", "E5", "G5"], "16n", now);
+                } else if (type === 'wrong') {
+                    synth.triggerAttackRelease(["C3", "B2"], "8n", now);
+                } else if (type === 'win') {
+                    synth.triggerAttackRelease("C5", "16n", now);
+                    synth.triggerAttackRelease("E5", "16n", now + 0.12);
+                    synth.triggerAttackRelease("G5", "16n", now + 0.24);
+                    synth.triggerAttackRelease("C6", "8n", now + 0.36);
+                }
+            } catch (err) {}
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('soundIcon');
+            if (soundEnabled) {
+                icon.className = 'fas fa-volume-up text-sm';
+                playSound('click');
+            } else {
+                icon.className = 'fas fa-volume-mute text-sm text-slate-500';
+            }
+        }
+
+        function selectDifficulty(difficulty, btnElement) {
+            playSound('click');
+            selectedDifficulty = difficulty;
+            document.querySelectorAll('.diff-btn').forEach(btn => {
+                btn.classList.remove('border-indigo-500', 'bg-indigo-500/20');
+                btn.classList.add('border-white/10', 'bg-slate-800/40');
+            });
+            btnElement.classList.remove('border-white/10', 'bg-slate-800/40');
+            btnElement.classList.add('border-indigo-500', 'bg-indigo-500/20');
+        }
+
+        function selectCategory(category, btnElement) {
+            playSound('click');
+            selectedCategory = category;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.classList.remove('border-indigo-500', 'bg-indigo-500/15');
+                btn.classList.add('border-white/10', 'bg-slate-800/40');
+            });
+            btnElement.classList.remove('border-white/10', 'bg-slate-800/40');
+            btnElement.classList.add('border-indigo-500', 'bg-indigo-500/15');
+        }
+
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        function startGame() {
+            enforceCopyrightAndStats();
+            playSound('click');
+
+            let filtered = questionsDatabase.filter(q => {
+                const matchCat = selectedCategory === 'all' || q.category === selectedCategory;
+                const matchDiff = selectedDifficulty === 'all' || q.difficulty === selectedDifficulty;
+                return matchCat && matchDiff;
+            });
+
+            if (filtered.length < 10) {
+                filtered = selectedCategory === 'all'
+                    ? [...questionsDatabase]
+                    : questionsDatabase.filter(q => q.category === selectedCategory);
+            }
+
+            let unplayed = filtered.filter(q => !playedQuestionTexts.has(q.question));
+            if (unplayed.length < 10) {
+                filtered.forEach(q => playedQuestionTexts.delete(q.question));
+                unplayed = [...filtered];
+            }
+
+            currentQuestions = shuffleArray(unplayed).slice(0, 10);
+            currentQuestions.forEach(q => playedQuestionTexts.add(q.question));
+
+            currentQuestionIndex = 0;
+            score = 0;
+            correctAnswersCount = 0;
+            streak = 0;
+
+            document.getElementById('lifeline5050').disabled = false;
+            document.getElementById('lifelineTime').disabled = false;
+            document.getElementById('startScreen').classList.add('hidden');
+            document.getElementById('resultScreen').classList.add('hidden');
+            document.getElementById('quizScreen').classList.remove('hidden');
+
+            updateScoreUI();
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            isAnswered = false;
+            clearInterval(timerInterval);
+
+            const q = currentQuestions[currentQuestionIndex];
+            if (!q) return;
+
+            document.getElementById('questionCounter').textContent = `${currentQuestionIndex + 1} / ${currentQuestions.length}`;
+            document.getElementById('categoryBadge').textContent = q.categoryName;
+
+            const diffBadge = document.getElementById('difficultyBadge');
+            const diffMap = {
+                easy: { text: 'سهل', classes: 'px-2 py-1 rounded-xl bg-emerald-500/15 text-emerald-300 text-[10px] font-bold' },
+                medium: { text: 'متوسط', classes: 'px-2 py-1 rounded-xl bg-amber-500/15 text-amber-300 text-[10px] font-bold' },
+                hard: { text: 'صعب', classes: 'px-2 py-1 rounded-xl bg-rose-500/15 text-rose-300 text-[10px] font-bold' }
+            };
+            const diffInfo = diffMap[q.difficulty] || diffMap.medium;
+            diffBadge.textContent = diffInfo.text;
+            diffBadge.className = diffInfo.classes;
+
+            document.getElementById('questionText').textContent = q.question;
+            document.getElementById('nextBtn').classList.add('hidden');
+            document.getElementById('factBox').classList.add('hidden');
+
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            const letters = ['أ', 'ب', 'ج', 'د'];
+
+            q.options.forEach((optionText, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn w-full p-3.5 rounded-2xl text-right flex items-center gap-3 text-sm font-bold text-slate-100';
+                btn.onclick = () => selectAnswer(index, btn);
+                btn.innerHTML = `
+                    <span class="option-letter w-7 h-7 rounded-xl bg-slate-800 border border-white/10 flex items-center justify-center text-indigo-300 text-xs font-extrabold shrink-0 transition-colors">
+                        ${letters[index]}
+                    </span>
+                    <span class="flex-1 leading-snug">${optionText}</span>
+                `;
+                optionsContainer.appendChild(btn);
+            });
+
+            startTimer();
+        }
+
+        function startTimer() {
+            timeLeft = maxTime;
+            updateTimerUI();
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerUI();
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    handleTimeOut();
+                }
+            }, 1000);
+        }
+
+        function updateTimerUI() {
+            const timerText = document.getElementById('timerText');
+            const timerBar = document.getElementById('timerBar');
+            timerText.textContent = `${timeLeft} ثانية`;
+            const percentage = Math.max(0, (timeLeft / maxTime) * 100);
+            timerBar.style.width = `${percentage}%`;
+
+            if (timeLeft <= 5) {
+                timerBar.className = 'timer-bar h-full bg-gradient-to-l from-rose-500 to-pink-500 rounded-full';
+                timerText.className = 'text-rose-400 font-extrabold animate-pulse';
+            } else if (timeLeft <= 10) {
+                timerBar.className = 'timer-bar h-full bg-gradient-to-l from-amber-400 to-orange-500 rounded-full';
+                timerText.className = 'text-amber-400 font-bold';
+            } else {
+                timerBar.className = 'timer-bar h-full bg-gradient-to-l from-emerald-400 to-indigo-500 rounded-full';
+                timerText.className = 'text-emerald-400 font-bold';
+            }
+        }
+
+        function selectAnswer(selectedIndex, selectedBtn) {
+            if (isAnswered) return;
+            isAnswered = true;
+            clearInterval(timerInterval);
+
+            const q = currentQuestions[currentQuestionIndex];
+            const allButtons = document.querySelectorAll('#optionsContainer button');
+            allButtons.forEach(btn => btn.disabled = true);
+
+            if (selectedIndex === q.correct) {
+                selectedBtn.classList.add('option-correct');
+                playSound('correct');
+                streak++;
+                correctAnswersCount++;
+                const timeBonus = timeLeft * 5;
+                const streakBonus = streak > 1 ? (streak - 1) * 20 : 0;
+                score += (100 + timeBonus + streakBonus);
+            } else {
+                selectedBtn.classList.add('option-wrong');
+                playSound('wrong');
+                streak = 0;
+                allButtons[q.correct].classList.add('option-correct');
+            }
+
+            updateScoreUI();
+            showPostAnswerInfo(q.fact);
+        }
+
+        function handleTimeOut() {
+            if (isAnswered) return;
+            isAnswered = true;
+            playSound('wrong');
+            streak = 0;
+            updateScoreUI();
+
+            const q = currentQuestions[currentQuestionIndex];
+            const allButtons = document.querySelectorAll('#optionsContainer button');
+            allButtons.forEach(btn => btn.disabled = true);
+            allButtons[q.correct].classList.add('option-correct');
+            showPostAnswerInfo("انتهى الوقت! " + q.fact);
+        }
+
+        function showPostAnswerInfo(fact) {
+            const factBox = document.getElementById('factBox');
+            document.getElementById('factText').textContent = fact;
+            factBox.classList.remove('hidden');
+
+            const nextBtn = document.getElementById('nextBtn');
+            nextBtn.classList.remove('hidden');
+
+            if (currentQuestionIndex === currentQuestions.length - 1) {
+                nextBtn.innerHTML = `<span>النتيجة</span> <i class="fas fa-flag-checkered text-[11px]"></i>`;
+            } else {
+                nextBtn.innerHTML = `<span>التالي</span> <i class="fas fa-arrow-left text-[11px]"></i>`;
+            }
+        }
+
+        function updateScoreUI() {
+            document.getElementById('scoreDisplay').textContent = score;
+            const streakBadge = document.getElementById('streakBadge');
+            if (streak >= 2) {
+                streakBadge.classList.remove('hidden');
+                streakBadge.classList.add('flex');
+                document.getElementById('streakCount').textContent = streak;
+            } else {
+                streakBadge.classList.add('hidden');
+                streakBadge.classList.remove('flex');
+            }
+        }
+
+        function use5050() {
+            if (isAnswered) return;
+            const btn5050 = document.getElementById('lifeline5050');
+            if (btn5050.disabled) return;
+            playSound('click');
+            btn5050.disabled = true;
+
+            const q = currentQuestions[currentQuestionIndex];
+            const allButtons = Array.from(document.querySelectorAll('#optionsContainer button'));
+            const wrongIndices = [0, 1, 2, 3].filter(i => i !== q.correct);
+            const toHide = shuffleArray(wrongIndices).slice(0, 2);
+
+            toHide.forEach(idx => {
+                allButtons[idx].disabled = true;
+                allButtons[idx].style.opacity = '0.22';
+            });
+        }
+
+        function useExtraTime() {
+            if (isAnswered) return;
+            const btnTime = document.getElementById('lifelineTime');
+            if (btnTime.disabled) return;
+            playSound('click');
+            btnTime.disabled = true;
+            timeLeft = Math.min(maxTime + 15, timeLeft + 15);
+            updateTimerUI();
+        }
+
+        function nextQuestion() {
+            playSound('click');
+            currentQuestionIndex++;
+            if (currentQuestionIndex < currentQuestions.length) {
+                loadQuestion();
+            } else {
+                endGame();
+            }
+        }
+
+        function endGame() {
+            playSound('win');
+            document.getElementById('quizScreen').classList.add('hidden');
+            document.getElementById('resultScreen').classList.remove('hidden');
+
+            const total = currentQuestions.length || 1;
+            const accuracy = Math.round((correctAnswersCount / total) * 100);
+
+            document.getElementById('finalScore').textContent = score;
+            document.getElementById('correctCount').textContent = `${correctAnswersCount}/${total}`;
+            document.getElementById('accuracyRate').textContent = `${accuracy}%`;
+
+            const title = document.getElementById('resultTitle');
+            const subtitle = document.getElementById('resultSubtitle');
+            const icon = document.getElementById('resultIcon');
+
+            if (accuracy >= 80) {
+                title.textContent = "عبقري بامتياز! 🏆";
+                subtitle.textContent = "أداء متميز ودقة عالية في الإجابات.";
+                icon.className = "fas fa-crown text-4xl text-amber-400";
+            } else if (accuracy >= 50) {
+                title.textContent = "أداء رائع ومميز! 🌟";
+                subtitle.textContent = "نتيجة جيدة جداً، يمكنك المحاولة مجدداً لرفع نقاطك.";
+                icon.className = "fas fa-medal text-4xl text-indigo-400";
+            } else {
+                title.textContent = "محاولة جيدة! 💡";
+                subtitle.textContent = "جرّب جولة جديدة لاكتساب مزيد من النقاط والمعلومات.";
+                icon.className = "fas fa-book-open text-4xl text-pink-400";
+            }
+        }
+
+        function resetToHome() {
+            playSound('click');
+            document.getElementById('resultScreen').classList.add('hidden');
+            document.getElementById('copyToast').classList.add('hidden');
+            document.getElementById('startScreen').classList.remove('hidden');
+        }
+
+        function copyResult() {
+            try {
+                playSound('click');
+                const total = currentQuestions.length || 10;
+                const textToCopy = `🧠 حققت ${score} نقطة (${correctAnswersCount}/${total} إجابات صحيحة) في مسابقة تحدي العباقرة (${COPYRIGHT_STATEMENT})`;
+
+                const textArea = document.createElement("textarea");
+                textArea.value = textToCopy;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+
+                const toast = document.getElementById('copyToast');
+                toast.classList.remove('hidden');
+                setTimeout(() => toast.classList.add('hidden'), 3000);
+            } catch (err) {}
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initInstallablePWA();
+            enforceCopyrightAndStats();
+            setupPWAInstallSupport();
+        });
+    </script>
+</body>
+</html>
